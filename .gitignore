@@ -1,0 +1,14 @@
+# dependencies and build output
+node_modules/
+dist/
+dist-lib/
+*.tsbuildinfo
+
+# logs, temp and OS files
+*.log
+.tmp/
+.DS_Store
+Thumbs.db
+
+# local tooling
+.claude/

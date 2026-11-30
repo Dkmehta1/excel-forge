@@ -1,0 +1,546 @@
+.layout {
+  min-height: 100vh;
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  overflow-x: auto;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.nav a:hover {
+  background: var(--bg);
+}
+
+.nav a[aria-current='page'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.nav .brand {
+  font-weight: 700;
+  margin-right: 12px;
+}
+
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+.page-head h1 {
+  margin: 0 0 4px;
+  font-size: 26px;
+  letter-spacing: -0.01em;
+}
+
+.muted {
+  color: var(--muted);
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.small {
+  font-size: 12.5px;
+}
+
+code {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.92em;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.seg {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.seg.active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.card.wide {
+  margin-top: 20px;
+}
+
+.card h2 {
+  font-size: 16px;
+  margin: 6px 0 4px;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.size {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.size.small {
+  background: var(--chip);
+  color: var(--text);
+}
+
+.size.huge {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 10px;
+}
+
+.chip {
+  font-size: 11.5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--text);
+}
+
+.card .chips {
+  flex: 1;
+  align-content: flex-start;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.field {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+button,
+select,
+.file {
+  font: inherit;
+  font-size: 14px;
+  border-radius: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+}
+
+button.secondary,
+select {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+button.link {
+  background: none;
+  border: 0;
+  color: var(--accent);
+  padding: 0;
+  text-decoration: underline;
+}
+
+button:disabled,
+select:disabled,
+.file.disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+button:focus-visible,
+select:focus-visible,
+a:focus-visible,
+.file:focus-within,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.file {
+  display: inline-block;
+}
+
+.file input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.result {
+  font-size: 12.5px;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.result.error,
+.error {
+  color: var(--danger);
+}
+
+.status {
+  margin: 16px 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.status.error {
+  border-color: var(--danger);
+}
+
+.preview {
+  margin-top: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 14px;
+}
+
+.preview-head {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.preview-head .muted {
+  margin: 0;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  margin-bottom: 8px;
+}
+
+.tab {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+.tab.active {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+.grid-wrap {
+  overflow: auto;
+  max-height: 520px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.grid-wrap.results {
+  margin-top: 16px;
+  max-height: none;
+}
+
+.grid {
+  border-collapse: collapse;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  min-width: 100%;
+}
+
+.grid th,
+.grid td {
+  border: 1px solid var(--border);
+  padding: 3px 8px;
+  white-space: nowrap;
+  text-align: left;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.grid th {
+  background: var(--bg);
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.grid td.num {
+  text-align: right;
+}
+
+/* Full-sheet preview: Excel-like grid with real column widths and sticky headers. */
+.preview {
+  scroll-margin-top: 64px;
+}
+
+.sheet-view {
+  position: relative;
+}
+
+.grid.excel {
+  table-layout: fixed;
+  min-width: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.grid.excel th,
+.grid.excel td {
+  max-width: none;
+  padding: 0 4px;
+  line-height: 20px;
+  border-width: 0 1px 1px 0;
+}
+
+.grid.excel thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  text-align: center;
+}
+
+.grid.excel th.rowhead {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  text-align: center;
+}
+
+.grid.excel th.corner {
+  left: 0;
+  z-index: 3;
+}
+
+.grid.excel td.spacer {
+  padding: 0;
+  border: 0;
+}
+
+.sheet-tabs {
+  margin: 8px 0 0;
+}
+
+.names {
+  font-size: 12.5px;
+  padding-left: 18px;
+}
+
+.pending {
+  margin-top: 28px;
+}
+
+.pending h2 {
+  font-size: 16px;
+}
+
+.pending ul {
+  font-size: 13.5px;
+  color: var(--muted);
+  padding-left: 18px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.stat strong {
+  font-size: 26px;
+}
+
+.stat span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.status-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  columns: 2 320px;
+  font-size: 14px;
+}
+
+.status-list li {
+  padding: 4px 0;
+  break-inside: avoid;
+}
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.dot.done {
+  background: var(--success);
+}
+
+.dot.todo {
+  background: transparent;
+  border: 1.5px solid var(--muted);
+}
+
+.sizes {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 10px 14px;
+  margin: 0 0 8px;
+}
+
+.sizes legend {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.check {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.drop {
+  border: 2px dashed var(--border-strong);
+  border-radius: 10px;
+  padding: 28px 16px;
+  text-align: center;
+  background: var(--surface);
+}
+
+.drop.active {
+  border-color: var(--accent);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.limits {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.limit-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+.limit-fields .field {
+  margin-bottom: 0;
+}
+
+.limit-fields input {
+  font: inherit;
+  font-size: 14px;
+  width: 11ch;
+  padding: 6px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.row.center {
+  justify-content: center;
+  align-items: center;
+}

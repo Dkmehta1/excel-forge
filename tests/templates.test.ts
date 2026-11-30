@@ -1,0 +1,93 @@
+/**
+ * Builds every demo template, writes it, and reads it back with all reader features.
+ * - `npm test`: huge templates run with 500 rows (fast code-path check).
+ * - `npm run templates` (OUR_EXCEL_TEMPLATES=1): full sizes, files saved to examples/templates/.
+ */
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
+import { dateToSerial } from 'our-excel';
+import { readXlsx } from 'our-excel/reader';
+import { writeXlsx } from 'our-excel/writer';
+import { getTables } from 'our-excel/tables';
+import { getSheetProtection } from 'our-excel/protection';
+import { getPageSetup } from 'our-excel/print';
+import { getDataValidations } from 'our-excel/validation';
+import { ALL_READERS, PENDING_TEMPLATES, TEMPLATES } from '../src/demos/templates/index';
+
+const FULL = process.env['OUR_EXCEL_TEMPLATES'] === '1';
+const outDir = fileURLToPath(new URL('../examples/templates/', import.meta.url));
+const report: string[] = [];
+
+describe('demo templates', () => {
+  it('ids and file names are unique and follow the plan numbering', () => {
+    const ids = TEMPLATES.map((t) => t.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const t of TEMPLATES) expect(t.file.startsWith(`${t.id}-`)).toBe(true);
+    expect(TEMPLATES.length + PENDING_TEMPLATES.length).toBe(41);
+  });
+
+  it.each(TEMPLATES.map((t) => [t.file, t] as const))('%s builds, writes and reads back', async (_file, t) => {
+    const rows = t.size === 'huge' && !FULL ? 500 : undefined;
+    const t0 = performance.now();
+    if (!t.build) {
+      // Streaming template: bytes come straight from the streaming writer.
+      const bytes = await (t.stream as (n?: number) => Promise<Uint8Array>)(rows);
+      const t1 = performance.now();
+      const back = await readXlsx(bytes, t.id === '41' ? { password: 'demo' } : {});
+      expect(back.worksheets[0]?.rowCount).toBe((rows ?? t.rows) + 1);
+      if (FULL) {
+        mkdirSync(outDir, { recursive: true });
+        writeFileSync(`${outDir}${t.file}`, bytes);
+        report.push(`| ${t.file} | ${t.category} | ${t.size} | ${t.rows.toLocaleString('en-US')} | ~${(t.rows * 12).toLocaleString('en-US')} | ${(bytes.length / 1024).toFixed(1)} KB | — | ${(t1 - t0).toFixed(0)} (streamed) | — | — |`);
+      }
+      return;
+    }
+    const wb = t.build(rows);
+    const t1 = performance.now();
+    const bytes = await writeXlsx(wb, { now: new Date(Date.UTC(2026, 10, 23)) });
+    const t2 = performance.now();
+    const back = await readXlsx(bytes, { features: ALL_READERS });
+    const t3 = performance.now();
+
+    expect(back.worksheets.map((s) => s.name)).toEqual(wb.worksheets.map((s) => s.name));
+    expect(back.worksheets.map((s) => s.state)).toEqual(wb.worksheets.map((s) => s.state));
+    for (const [i, ws] of wb.worksheets.entries()) {
+      const b = back.worksheets[i]!;
+      expect(b.rowCount, `${t.file} ${ws.name} rows`).toBe(ws.rowCount);
+      expect(b.merges).toEqual(ws.merges);
+      expect(b.frozen).toEqual(ws.frozen);
+      expect(b.autoFilter).toEqual(ws.autoFilter);
+      expect(getTables(b).map((x) => x.name)).toEqual(getTables(ws).map((x) => x.name));
+      expect(getDataValidations(b).length).toBe(getDataValidations(ws).length);
+      expect(getSheetProtection(b) !== null).toBe(getSheetProtection(ws) !== null);
+      expect(getPageSetup(b).orientation).toEqual(getPageSetup(ws).orientation);
+      // spot-check the last row's values survive
+      const last = ws.findRow(ws.rowCount);
+      // numbers and dates compare as serials (elapsed-time formats such as [h]:mm read back as Date)
+      const norm = (v: unknown): string => (v instanceof Date ? dateToSerial(v).toFixed(6) : typeof v === 'number' ? v.toFixed(6) : String(v));
+      if (last) expect(b.getRow(ws.rowCount).values.map(norm)).toEqual(last.values.map(norm));
+    }
+    expect(back.definedNames.length).toBe(wb.definedNames.length);
+    expect(wb.styles.size).toBeLessThan(200); // style interning keeps records small, even for 50k styled rows
+
+    if (FULL) {
+      mkdirSync(outDir, { recursive: true });
+      writeFileSync(`${outDir}${t.file}`, bytes);
+      const cells = wb.worksheets.reduce((n, s) => n + s.rowCount * Math.max(1, s.columnCount), 0);
+      report.push(
+        `| ${t.file} | ${t.category} | ${t.size} | ${t.rows.toLocaleString('en-US')} | ~${cells.toLocaleString('en-US')} | ` +
+          `${(bytes.length / 1024).toFixed(1)} KB | ${(t1 - t0).toFixed(0)} | ${(t2 - t1).toFixed(0)} | ${(t3 - t2).toFixed(0)} | ${wb.styles.size} |`,
+      );
+    }
+  }, 180_000);
+
+  it.runIf(FULL)('writes the template report', () => {
+    const lines = [
+      '| File | Category | Size | Data rows | Cells | File size | Build ms | Write ms | Read ms | Style records |',
+      '|---|---|---|---:|---:|---:|---:|---:|---:|---:|',
+      ...report,
+    ];
+    writeFileSync(`${outDir}REPORT.md`, `# Generated demo templates\n\nGenerated by \`npm run templates\` (Node ${process.version}).\n\n${lines.join('\n')}\n`);
+  });
+});

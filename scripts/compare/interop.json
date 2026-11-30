@@ -1,0 +1,136 @@
+{
+  "files": [
+    [
+      "02-multiple-sheets.xlsx",
+      "multi-sheet, cross-sheet formulas"
+    ],
+    [
+      "05-styled-report.xlsx",
+      "merges, fills, gradients, rich text"
+    ],
+    [
+      "13-sales-table.xlsx",
+      "table + totals row"
+    ],
+    [
+      "16-data-validation.xlsx",
+      "all validation types"
+    ],
+    [
+      "28-protected-sheet.xlsx",
+      "sheet + workbook protection"
+    ],
+    [
+      "29-printable-report.xlsx",
+      "page setup, print titles, breaks"
+    ],
+    [
+      "30-named-ranges.xlsx",
+      "sheet-scoped names"
+    ],
+    [
+      "31-10k-rows.xlsx",
+      "10,000 rows"
+    ]
+  ],
+  "a": {
+    "02-multiple-sheets.xlsx": {
+      "our-excel": "ok (10 rows)",
+      "our-excel/rows": "ok (11 rows)",
+      "exceljs": "ok (10 rows)",
+      "xlsx (SheetJS)": "ok (11 rows)",
+      "read-excel-file": "ok (11 rows)",
+      "excel-bridge": "ok (11 rows)",
+      "hucre": "ok (11 rows)",
+      "@office-kit/xlsx": "ok (11 rows)",
+      "xlsx-populate": "ok (11 rows)"
+    },
+    "05-styled-report.xlsx": {
+      "our-excel": "ok (12 rows)",
+      "our-excel/rows": "ok (13 rows)",
+      "exceljs": "ok (12 rows)",
+      "xlsx (SheetJS)": "ok (13 rows)",
+      "read-excel-file": "ok (13 rows)",
+      "excel-bridge": "ok (13 rows)",
+      "hucre": "ok (13 rows)",
+      "@office-kit/xlsx": "ok (13 rows)",
+      "xlsx-populate": "ok (13 rows)"
+    },
+    "13-sales-table.xlsx": {
+      "our-excel": "ok (122 rows)",
+      "our-excel/rows": "ok (122 rows)",
+      "exceljs": "ok (122 rows)",
+      "xlsx (SheetJS)": "ok (122 rows)",
+      "read-excel-file": "ok (122 rows)",
+      "excel-bridge": "ok (122 rows)",
+      "hucre": "ok (122 rows)",
+      "@office-kit/xlsx": "ok (122 rows)",
+      "xlsx-populate": "ok (122 rows)"
+    },
+    "16-data-validation.xlsx": {
+      "our-excel": "ok (10 rows)",
+      "our-excel/rows": "ok (11 rows)",
+      "exceljs": "ok (10 rows)",
+      "xlsx (SheetJS)": "ok (11 rows)",
+      "read-excel-file": "ok (11 rows)",
+      "excel-bridge": "ok (11 rows)",
+      "hucre": "ok (11 rows)",
+      "@office-kit/xlsx": "ok (11 rows)",
+      "xlsx-populate": "ok (11 rows)"
+    },
+    "28-protected-sheet.xlsx": {
+      "our-excel": "ok (12 rows)",
+      "our-excel/rows": "ok (14 rows)",
+      "exceljs": "ok (14 rows)",
+      "xlsx (SheetJS)": "ok (14 rows)",
+      "read-excel-file": "ok (14 rows)",
+      "excel-bridge": "ok (14 rows)",
+      "hucre": "ok (14 rows)",
+      "@office-kit/xlsx": "ok (14 rows)",
+      "xlsx-populate": "ok (14 rows)"
+    },
+    "29-printable-report.xlsx": {
+      "our-excel": "ok (303 rows)",
+      "our-excel/rows": "ok (303 rows)",
+      "exceljs": "ok (303 rows)",
+      "xlsx (SheetJS)": "ok (303 rows)",
+      "read-excel-file": "ok (303 rows)",
+      "excel-bridge": "ok (303 rows)",
+      "hucre": "ok (303 rows)",
+      "@office-kit/xlsx": "ok (303 rows)",
+      "xlsx-populate": "ok (303 rows)"
+    },
+    "30-named-ranges.xlsx": {
+      "our-excel": "ok (5 rows)",
+      "our-excel/rows": "ok (7 rows)",
+      "exceljs": "ok (5 rows)",
+      "xlsx (SheetJS)": "ok (7 rows)",
+      "read-excel-file": "ok (7 rows)",
+      "excel-bridge": "ok (7 rows)",
+      "hucre": "ok (7 rows)",
+      "@office-kit/xlsx": "ok (7 rows)",
+      "xlsx-populate": "ok (7 rows)"
+    },
+    "31-10k-rows.xlsx": {
+      "our-excel": "ok (10001 rows)",
+      "our-excel/rows": "ok (10001 rows)",
+      "exceljs": "ok (10001 rows)",
+      "xlsx (SheetJS)": "ok (10001 rows)",
+      "read-excel-file": "ok (10001 rows)",
+      "excel-bridge": "ok (10001 rows)",
+      "hucre": "ok (10001 rows)",
+      "@office-kit/xlsx": "ok (10001 rows)",
+      "xlsx-populate": "ok (10001 rows)"
+    }
+  },
+  "b": {
+    "exceljs": "ok (1001 rows; values, dates)",
+    "xlsx (SheetJS)": "ok (1001 rows; values, dates)",
+    "xlsx-js-style": "ok (1001 rows; values, dates)",
+    "write-excel-file": "ok (1001 rows; values, dates)",
+    "excel-bridge": "ok (1001 rows; values, dates)",
+    "hucre": "ok (1001 rows; values, dates)",
+    "@office-kit/xlsx": "ok (1001 rows; values, date as number)",
+    "xlsx-populate": "ok (1001 rows; values, date as number)"
+  }
+}

@@ -1,0 +1,157 @@
+[
+  {
+    "name": "core (model only)",
+    "minKb": 29.8,
+    "gzipKb": 8.7,
+    "brotliKb": 7.7,
+    "budget": 9,
+    "ok": true
+  },
+  {
+    "name": "core + writer (unstyled export)",
+    "minKb": 66.5,
+    "gzipKb": 19.9,
+    "brotliKb": 17.7,
+    "budget": 21,
+    "ok": true,
+    "lazyGzipKb": 6.8
+  },
+  {
+    "name": "core + writer + styles (styled export)",
+    "minKb": 66.7,
+    "gzipKb": 20,
+    "brotliKb": 17.7,
+    "budget": 22,
+    "ok": true,
+    "lazyGzipKb": 6.8
+  },
+  {
+    "name": "reader (values + styles)",
+    "minKb": 80.4,
+    "gzipKb": 23.6,
+    "brotliKb": 20.5,
+    "budget": 25,
+    "ok": true,
+    "lazyGzipKb": 4.8
+  },
+  {
+    "name": "styled export + validation",
+    "minKb": 69,
+    "gzipKb": 20.8,
+    "brotliKb": 18.4,
+    "budget": 23,
+    "ok": true,
+    "lazyGzipKb": 6.8
+  },
+  {
+    "name": "styled export + tables",
+    "minKb": 71.6,
+    "gzipKb": 21.6,
+    "brotliKb": 19.1,
+    "budget": 25,
+    "ok": true,
+    "lazyGzipKb": 6.8
+  },
+  {
+    "name": "styled export + protection + print",
+    "minKb": 70.1,
+    "gzipKb": 21,
+    "brotliKb": 18.7,
+    "budget": 25,
+    "ok": true,
+    "lazyGzipKb": 6.8
+  },
+  {
+    "name": "reader + all feature readers",
+    "minKb": 97.2,
+    "gzipKb": 28.8,
+    "brotliKb": 24.9,
+    "budget": 40,
+    "ok": true,
+    "lazyGzipKb": 4.8
+  },
+  {
+    "name": "rows API: writeRows (export)",
+    "minKb": 19.7,
+    "gzipKb": 7.3,
+    "brotliKb": 6.4,
+    "budget": 10,
+    "ok": true
+  },
+  {
+    "name": "rows API: readRows (values reader)",
+    "minKb": 32.7,
+    "gzipKb": 10.3,
+    "brotliKb": 9.1,
+    "budget": 15,
+    "ok": true
+  },
+  {
+    "name": "styled export + conditional formatting",
+    "minKb": 71.5,
+    "gzipKb": 21.4,
+    "brotliKb": 19,
+    "budget": 30,
+    "ok": true,
+    "lazyGzipKb": 6.8
+  },
+  {
+    "name": "styled export + images",
+    "minKb": 72.9,
+    "gzipKb": 22.1,
+    "brotliKb": 19.6,
+    "budget": 35,
+    "ok": true,
+    "lazyGzipKb": 6.8
+  },
+  {
+    "name": "styled export + charts",
+    "minKb": 78.9,
+    "gzipKb": 23.9,
+    "brotliKb": 21.2,
+    "budget": 50,
+    "ok": true,
+    "lazyGzipKb": 6.8
+  },
+  {
+    "name": "styled export + comments",
+    "minKb": 72.1,
+    "gzipKb": 21.9,
+    "brotliKb": 19.4,
+    "budget": 30,
+    "ok": true,
+    "lazyGzipKb": 6.8
+  },
+  {
+    "name": "streaming writer",
+    "minKb": 18.5,
+    "gzipKb": 6.9,
+    "brotliKb": 6.1,
+    "budget": 30,
+    "ok": true
+  },
+  {
+    "name": "number-format renderer",
+    "minKb": 13.5,
+    "gzipKb": 4.5,
+    "brotliKb": 4.1,
+    "budget": 10,
+    "ok": true
+  },
+  {
+    "name": "csv",
+    "minKb": 2.7,
+    "gzipKb": 1.2,
+    "brotliKb": 1.1,
+    "budget": 5,
+    "ok": true
+  },
+  {
+    "name": "browser helpers",
+    "minKb": 0.9,
+    "gzipKb": 0.6,
+    "brotliKb": 0.5,
+    "budget": 1,
+    "ok": true
+  }
+]

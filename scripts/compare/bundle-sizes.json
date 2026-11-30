@@ -1,0 +1,138 @@
+[
+  {
+    "name": "our-excel",
+    "path": "write",
+    "minKb": 82.7,
+    "gzipKb": 25.8,
+    "brotliKb": 22.8,
+    "cspUnsafe": false
+  },
+  {
+    "name": "our-excel",
+    "path": "read",
+    "minKb": 92.7,
+    "gzipKb": 28,
+    "brotliKb": 24.3,
+    "cspUnsafe": false
+  },
+  {
+    "name": "our-excel/rows",
+    "path": "write",
+    "minKb": 19.7,
+    "gzipKb": 7.3,
+    "brotliKb": 6.4,
+    "cspUnsafe": false
+  },
+  {
+    "name": "our-excel/rows",
+    "path": "read",
+    "minKb": 32.7,
+    "gzipKb": 10.3,
+    "brotliKb": 9.1,
+    "cspUnsafe": false
+  },
+  {
+    "name": "exceljs",
+    "path": "write+read",
+    "minKb": 1267.9,
+    "gzipKb": 276.4,
+    "brotliKb": 212.5,
+    "cspUnsafe": true
+  },
+  {
+    "name": "xlsx (SheetJS)",
+    "path": "write",
+    "minKb": 356,
+    "gzipKb": 99.3,
+    "brotliKb": 81.1,
+    "cspUnsafe": false
+  },
+  {
+    "name": "xlsx (SheetJS)",
+    "path": "read",
+    "minKb": 428.5,
+    "gzipKb": 119.4,
+    "brotliKb": 97.2,
+    "cspUnsafe": false
+  },
+  {
+    "name": "xlsx-js-style",
+    "path": "write+read",
+    "minKb": 1025.4,
+    "gzipKb": 326.3,
+    "brotliKb": 207.8,
+    "cspUnsafe": false
+  },
+  {
+    "name": "write-excel-file",
+    "path": "write",
+    "minKb": 91.9,
+    "gzipKb": 22,
+    "brotliKb": 19,
+    "cspUnsafe": false
+  },
+  {
+    "name": "read-excel-file",
+    "path": "read",
+    "minKb": 69.8,
+    "gzipKb": 18.1,
+    "brotliKb": 15.9,
+    "cspUnsafe": false
+  },
+  {
+    "name": "excel-bridge",
+    "path": "write",
+    "minKb": 38.8,
+    "gzipKb": 13.6,
+    "brotliKb": 12.2,
+    "cspUnsafe": false
+  },
+  {
+    "name": "excel-bridge",
+    "path": "read",
+    "minKb": 30.2,
+    "gzipKb": 10.5,
+    "brotliKb": 9.4,
+    "cspUnsafe": false
+  },
+  {
+    "name": "hucre",
+    "path": "write",
+    "minKb": 180.7,
+    "gzipKb": 49.1,
+    "brotliKb": 41.4,
+    "cspUnsafe": false
+  },
+  {
+    "name": "hucre",
+    "path": "read",
+    "minKb": 177.1,
+    "gzipKb": 43.6,
+    "brotliKb": 36.8,
+    "cspUnsafe": false
+  },
+  {
+    "name": "@office-kit/xlsx",
+    "path": "write",
+    "minKb": 263.2,
+    "gzipKb": 66.1,
+    "brotliKb": 56.1,
+    "cspUnsafe": false
+  },
+  {
+    "name": "@office-kit/xlsx",
+    "path": "read",
+    "minKb": 313.1,
+    "gzipKb": 83.5,
+    "brotliKb": 70,
+    "cspUnsafe": false
+  },
+  {
+    "name": "xlsx-populate",
+    "path": "write+read",
+    "minKb": 410.9,
+    "gzipKb": 106.5,
+    "brotliKb": 90.8,
+    "cspUnsafe": true
+  }
+]
