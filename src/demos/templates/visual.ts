@@ -1,9 +1,9 @@
 /** Demo templates for conditional formatting, notes and images (18–21). */
-import { createWorkbook } from 'our-excel';
-import type { Workbook } from 'our-excel';
-import { addConditionalFormat } from 'our-excel/conditional-formatting';
-import { addNote } from 'our-excel/comments';
-import { addImage } from 'our-excel/images';
+import { createWorkbook } from 'excel-forge';
+import type { Workbook } from 'excel-forge';
+import { addConditionalFormat } from 'excel-forge/conditional-formatting';
+import { addNote } from 'excel-forge/comments';
+import { addImage } from 'excel-forge/images';
 import { CATEGORIES, employees, products, rng } from '../data';
 import { logoPng, thumbnailPng } from '../png';
 import { BRAND, FMT, formats, header, meta, title, widths } from './kit';

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { createWorkbook, isFormula } from 'our-excel';
-import type { CellValue, Workbook, Worksheet } from 'our-excel';
-import { readXlsx } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
-import { evaluateCell, evaluateFormula, evaluateWorkbook, supportedFunctions } from 'our-excel/formula';
+import { createWorkbook, isFormula } from 'excel-forge';
+import type { CellValue, Workbook, Worksheet } from 'excel-forge';
+import { readXlsx } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
+import { evaluateCell, evaluateFormula, evaluateWorkbook, supportedFunctions } from 'excel-forge/formula';
 
 /** Fill a sheet: strings starting with "=" become formulas. */
 function fill(ws: Worksheet, cells: Record<string, CellValue | string>): Worksheet {

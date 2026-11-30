@@ -1,5 +1,5 @@
 /**
- * Streaming (`our-excel/streaming`) — constant-memory export and import of very large sheets.
+ * Streaming (`excel-forge/streaming`) — constant-memory export and import of very large sheets.
  *
  * Writer: rows are serialized and deflated as they arrive and written to your sink as a ZIP stream
  * (entries with data descriptors), so memory does not grow with the row count. Strings are written

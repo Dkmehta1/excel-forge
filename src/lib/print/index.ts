@@ -1,5 +1,5 @@
 /**
- * Printing (`our-excel/print`): page setup, margins, print options, headers/footers, manual page
+ * Printing (`excel-forge/print`): page setup, margins, print options, headers/footers, manual page
  * breaks, print area and print titles. Each OOXML element is its own tiny handler so it lands in
  * the right CT_Worksheet slot.
  */

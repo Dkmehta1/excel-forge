@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createWorkbook, isDateFormat } from 'our-excel';
-import { writeXlsx } from 'our-excel/writer';
+import { createWorkbook, isDateFormat } from 'excel-forge';
+import { writeXlsx } from 'excel-forge/writer';
 import { partText } from './helpers';
 
 describe('styles', () => {

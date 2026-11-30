@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-label="excel-forge — read, write and calculate Excel files. Fast, small, zero dependencies.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B3D2E"/>
+      <stop offset="1" stop-color="#107C41"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFD166"/>
+      <stop offset="1" stop-color="#FF8A3D"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="420" rx="28" fill="url(#bg)"/>
+
+  <!-- faint spreadsheet grid -->
+  <g stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="2">
+    <path d="M0 70H1280M0 140H1280M0 210H1280M0 280H1280M0 350H1280"/>
+    <path d="M160 0V420M320 0V420M480 0V420M640 0V420M800 0V420M960 0V420M1120 0V420"/>
+  </g>
+
+  <!-- logo: a sheet with a highlighted cell and a spark -->
+  <g transform="translate(110 118)">
+    <rect width="184" height="184" rx="26" fill="#FFFFFF"/>
+    <g stroke="#107C41" stroke-width="5" stroke-opacity="0.35">
+      <path d="M22 70H162M22 114H162M70 26V158M116 26V158"/>
+    </g>
+    <rect x="70" y="70" width="46" height="44" rx="6" fill="#107C41"/>
+    <path d="M150 30 L172 8 M160 46 L184 40 M138 20 L140 -6" stroke="url(#spark)" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <!-- title and tagline -->
+  <text x="350" y="196" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="86" font-weight="700" fill="#FFFFFF">excel-forge</text>
+  <text x="352" y="250" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="32" fill="#D7F5E3">Read, write and calculate Excel files</text>
+
+  <!-- stat pills -->
+  <g font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="600">
+    <rect x="352" y="282" width="230" height="52" rx="26" fill="#FFFFFF" fill-opacity="0.14"/>
+    <text x="467" y="317" text-anchor="middle" fill="#FFFFFF">⚡ 6.7× faster</text>
+    <rect x="598" y="282" width="230" height="52" rx="26" fill="#FFFFFF" fill-opacity="0.14"/>
+    <text x="713" y="317" text-anchor="middle" fill="#FFFFFF">🪶 from 7 KB</text>
+    <rect x="844" y="282" width="290" height="52" rx="26" fill="#FFFFFF" fill-opacity="0.14"/>
+    <text x="989" y="317" text-anchor="middle" fill="#FFFFFF">📦 0 dependencies</text>
+  </g>
+</svg>

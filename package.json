@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "size": "node scripts/size.mjs",
     "templates": "node scripts/templates.mjs",
-    "compare": "npm run build:lib && node scripts/compare/bench.mjs && node scripts/compare/bundle-size.mjs && node scripts/compare/interop.mjs && node scripts/compare/report.mjs",
+    "compare:deps": "npm install --no-save @office-kit/xlsx@^0.28.0 excel-bridge@^2.0.0 hucre@^1.3.0 read-excel-file@^9.3.20 write-excel-file@^4.1.1 xlsx-js-style@^1.2.0 xlsx-populate@^1.21.0 xlsx@^0.18.5",
+    "compare": "npm run compare:deps && npm run build:lib && node scripts/compare/bench.mjs && node scripts/compare/bundle-size.mjs && node scripts/compare/interop.mjs && node scripts/compare/report.mjs",
     "compare:report": "node scripts/compare/report.mjs",
     "excel-check:templates": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/excel-check.ps1 -Dir examples/templates",
     "excel-check": "vitest run tests/golden.test.ts && powershell -NoProfile -ExecutionPolicy Bypass -File scripts/excel-check.ps1",
@@ -20,32 +21,26 @@
     "lint": "eslint .",
     "preview": "vite preview"
   },
-  "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
-  },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@office-kit/xlsx": "^0.28.0",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
+    "cfb": "^1.2.2",
     "eslint": "^10.14.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",
-    "excel-bridge": "^2.0.0",
     "exceljs": "^4.4.0",
     "globals": "^17.13.0",
-    "hucre": "^1.3.0",
-    "read-excel-file": "^9.3.20",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.72.1",
     "vite": "^8.3.6",
-    "vitest": "^5.1.1",
-    "write-excel-file": "^4.1.1",
-    "xlsx": "^0.18.5",
-    "xlsx-js-style": "^1.2.0",
-    "xlsx-populate": "^1.21.0"
+    "vitest": "^5.1.1"
+  },
+  "overrides": {
+    "uuid": "^11.1.1"
   }
 }

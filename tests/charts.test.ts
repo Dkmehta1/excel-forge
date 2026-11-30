@@ -1,11 +1,11 @@
 import ExcelJS from 'exceljs';
 import { describe, expect, it } from 'vitest';
-import { createWorkbook } from 'our-excel';
-import { readXlsx } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
-import { addChart, chartsReader, getCharts } from 'our-excel/charts';
-import type { ChartType } from 'our-excel/charts';
-import { addImage, getImages, imagesReader } from 'our-excel/images';
+import { createWorkbook } from 'excel-forge';
+import { readXlsx } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
+import { addChart, chartsReader, getCharts } from 'excel-forge/charts';
+import type { ChartType } from 'excel-forge/charts';
+import { addImage, getImages, imagesReader } from 'excel-forge/images';
 import { partNames, partText } from './helpers';
 
 const PNG_1x1 = Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='), (c) => c.charCodeAt(0));

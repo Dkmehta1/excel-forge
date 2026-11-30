@@ -12,11 +12,11 @@ mkdirSync(tmp, { recursive: true })
 const lib = join(root, 'dist-lib').split('\\').join('/')
 
 const cases = [
-  ['our-excel', 'write', `import { createWorkbook } from '${lib}/index.js'; import { writeXlsx } from '${lib}/writer.js';
+  ['excel-forge', 'write', `import { createWorkbook } from '${lib}/index.js'; import { writeXlsx } from '${lib}/writer.js';
 export const run = (rows) => { const wb = createWorkbook(); const ws = wb.addWorksheet('a'); rows.forEach((r) => ws.addRow(r)); ws.getCell('A1').style = { font: { bold: true } }; return writeXlsx(wb); };`],
-  ['our-excel', 'read', `import { readXlsx } from '${lib}/reader.js'; export const run = (b) => readXlsx(b);`],
-  ['our-excel/rows', 'write', `import { writeRows } from '${lib}/rows.js'; export const run = (rows) => writeRows(rows);`],
-  ['our-excel/rows', 'read', `import { readRows } from '${lib}/rows.js'; export const run = (b) => readRows(b);`],
+  ['excel-forge', 'read', `import { readXlsx } from '${lib}/reader.js'; export const run = (b) => readXlsx(b);`],
+  ['excel-forge/rows', 'write', `import { writeRows } from '${lib}/rows.js'; export const run = (rows) => writeRows(rows);`],
+  ['excel-forge/rows', 'read', `import { readRows } from '${lib}/rows.js'; export const run = (b) => readRows(b);`],
   ['exceljs', 'write+read', `import ExcelJS from 'exceljs'; export const run = () => new ExcelJS.Workbook();`],
   ['xlsx (SheetJS)', 'write', `import { utils, write } from 'xlsx'; export const run = (rows) => { const wb = utils.book_new(); utils.book_append_sheet(wb, utils.aoa_to_sheet(rows), 'a'); return write(wb, { type: 'array', bookType: 'xlsx' }); };`],
   ['xlsx (SheetJS)', 'read', `import { read, utils } from 'xlsx'; export const run = (b) => utils.sheet_to_json(read(b).Sheets.a, { header: 1 });`],

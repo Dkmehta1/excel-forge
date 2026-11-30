@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { readXlsx } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
-import { chartsReader, getCharts } from 'our-excel/charts';
-import { getNotes, notesReader } from 'our-excel/comments';
+import { readXlsx } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
+import { chartsReader, getCharts } from 'excel-forge/charts';
+import { getNotes, notesReader } from 'excel-forge/comments';
 
 // Saved by Microsoft Excel as "Strict Open XML Spreadsheet" (purl.oclc.org namespaces everywhere).
 const strict = new Uint8Array(readFileSync(new URL('./fixtures/strict.xlsx', import.meta.url)));

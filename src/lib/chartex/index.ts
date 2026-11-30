@@ -1,5 +1,5 @@
 /**
- * Excel 2016+ chart types (`our-excel/chartex`): waterfall, treemap, sunburst, funnel, histogram,
+ * Excel 2016+ chart types (`excel-forge/chartex`): waterfall, treemap, sunburst, funnel, histogram,
  * pareto and box & whisker. Written as a chartEx part inside mc:AlternateContent, so older Excel
  * versions show a placeholder box instead of failing.
  *

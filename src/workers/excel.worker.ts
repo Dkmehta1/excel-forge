@@ -3,9 +3,9 @@
  * All heavy work happens here: building templates, writing XLSX, reading files, benchmarks.
  * Results (bytes + timings + a small preview) are transferred back to the page.
  */
-import { readXlsx } from 'our-excel/reader';
-import type { ReaderLimits } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
+import { readXlsx } from 'excel-forge/reader';
+import type { ReaderLimits } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
 import { ALL_READERS, TEMPLATES } from '../demos/templates/index';
 import { largeOrders, largeStyledReport } from '../demos/templates/huge';
 import { previewStreamed, previewWorkbook } from '../demos/preview';

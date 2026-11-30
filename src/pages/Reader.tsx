@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import type { ChangeEvent, DragEvent } from 'react';
-import { readFileBytes } from 'our-excel/browser';
-import { SAFE_LIMITS } from 'our-excel/reader';
-import type { ReaderLimits } from 'our-excel/reader';
+import { readFileBytes } from 'excel-forge/browser';
+import { SAFE_LIMITS } from 'excel-forge/reader';
+import type { ReaderLimits } from 'excel-forge/reader';
 import type { WorkbookPreview } from '../demos/preview';
 import { Preview } from '../components/Preview';
 import { formatBytes, ms, runInWorker } from '../workerClient';

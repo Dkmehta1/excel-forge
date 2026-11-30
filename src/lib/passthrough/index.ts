@@ -1,5 +1,5 @@
 /**
- * Pass-through (`our-excel/passthrough`): keep the parts of a workbook this package does not model
+ * Pass-through (`excel-forge/passthrough`): keep the parts of a workbook this package does not model
  * — pivot tables and caches, external links, the theme, data connections, custom XML, XML maps,
  * the thumbnail — so read → edit → write does not lose them.
  *

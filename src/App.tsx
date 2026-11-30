@@ -16,11 +16,11 @@ interface Route {
 }
 
 const ROUTES: readonly Route[] = [
-  { path: '/', label: 'Overview', title: 'our-excel demo', render: () => <Overview /> },
-  { path: '/small', label: 'Small data demos', title: 'Small data demos · our-excel', render: () => <TemplatesPage initialSize="small" /> },
-  { path: '/huge', label: 'Huge data demos', title: 'Huge data demos · our-excel', render: () => <TemplatesPage initialSize="huge" /> },
-  { path: '/large-data', label: 'Benchmark', title: 'Benchmark · our-excel', render: () => <LargeDataPage /> },
-  { path: '/reader', label: 'Reader', title: 'Reader · our-excel', render: () => <ReaderPage /> },
+  { path: '/', label: 'Overview', title: 'excel-forge demo', render: () => <Overview /> },
+  { path: '/small', label: 'Small data demos', title: 'Small data demos · excel-forge', render: () => <TemplatesPage initialSize="small" /> },
+  { path: '/huge', label: 'Huge data demos', title: 'Huge data demos · excel-forge', render: () => <TemplatesPage initialSize="huge" /> },
+  { path: '/large-data', label: 'Benchmark', title: 'Benchmark · excel-forge', render: () => <LargeDataPage /> },
+  { path: '/reader', label: 'Reader', title: 'Reader · excel-forge', render: () => <ReaderPage /> },
 ];
 
 const readHash = (): string => window.location.hash.replace(/^#/, '') || '/';
@@ -55,9 +55,9 @@ function Overview() {
   const small = CATALOG.filter((t) => t.size === 'small').length;
   return (
     <>
-      <title>our-excel demo</title>
+      <title>excel-forge demo</title>
       <header className="page-head">
-        <h1>our-excel demo dashboard</h1>
+        <h1>excel-forge demo dashboard</h1>
         <p className="muted">Zero-dependency, tree-shakeable XLSX for the browser and Node. Every button creates or reads a real file with our package only.</p>
       </header>
       <div className="stats">
@@ -88,7 +88,7 @@ export default function App() {
     <div className="layout">
       <title>{current.title}</title>
       <nav className="nav" aria-label="Demo pages" aria-busy={pending}>
-        <a className="brand" href="#/">our-excel</a>
+        <a className="brand" href="#/">excel-forge</a>
         {ROUTES.map((r) => (
           <a key={r.path} href={`#${r.path}`} aria-current={current.path === r.path ? 'page' : undefined}>{r.label}</a>
         ))}

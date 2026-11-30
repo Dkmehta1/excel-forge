@@ -4,10 +4,10 @@
  */
 import ExcelJS from 'exceljs';
 import { describe, expect, it } from 'vitest';
-import { createWorkbook } from 'our-excel';
-import { readXlsx } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
-import { addDataValidation } from 'our-excel/validation';
+import { createWorkbook } from 'excel-forge';
+import { readXlsx } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
+import { addDataValidation } from 'excel-forge/validation';
 
 describe('compatibility with ExcelJS', () => {
   it('ExcelJS reads our file', async () => {

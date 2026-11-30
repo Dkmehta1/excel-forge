@@ -33,46 +33,46 @@ const subpaths = (() => {
 const { total, count } = scores()
 const ours = total[total.length - 1]
 
-p('# our-excel vs. existing XLSX libraries')
+p('# excel-forge vs. existing XLSX libraries')
 p()
 p(`Generated ${new Date().toISOString().slice(0, 10)} by \`npm run compare\` — every number in this document is measured, not estimated.`)
 p()
 p(`- **Machine:** ${bench.platform}, Node ${bench.node}, median of ${bench.runs} runs, each library in a fresh process.`)
 p('- **Libraries:** latest versions on npm today, installed as dev dependencies only.')
-p('- **Feature marks** for other libraries come from the source-code inspection in `EXCEL_PACKAGE_MASTER_PLAN.md` §6; the `our-excel` column is the current implementation.')
+p('- **Feature marks** for other libraries come from the source-code inspection in `EXCEL_PACKAGE_MASTER_PLAN.md` §6; the `excel-forge` column is the current implementation.')
 p()
 
 // ---------------------------------------------------------------- summary
 p('## 1. Summary')
 p()
-p('| | our-excel | Best alternative | Notes |')
+p('| | excel-forge | Best alternative | Notes |')
 p('|---|---|---|---|')
 const w100 = (lib) => bench.write[lib]?.[100000]
 const r100 = (lib) => bench.read[lib]?.[100000]
 const okW = Object.entries(bench.write).filter(([, v]) => v[100000] && !v[100000].error).sort((a, b) => a[1][100000].ms - b[1][100000].ms)
 const okR = Object.entries(bench.read).filter(([, v]) => v[100000] && !v[100000].error && v[100000].check === 'ok').sort((a, b) => a[1][100000].ms - b[1][100000].ms)
-const isOurs = (l) => l.startsWith('our-excel')
+const isOurs = (l) => l.startsWith('excel-forge')
 const bestW = okW.find(([l]) => !isOurs(l))
 const bestR = okR.find(([l]) => !isOurs(l))
 const rank = (list, lib) => list.findIndex(([l]) => l === lib) + 1
-p(`| Write 100k rows | ${fmtMs(w100('our-excel')?.ms)} (rank ${rank(okW, 'our-excel')}/${okW.length}); rows API ${fmtMs(w100('our-excel/rows')?.ms)} (rank ${rank(okW, 'our-excel/rows')}) | ${bestW[0]}: ${fmtMs(bestW[1][100000].ms)} | 12 columns, 1.2M cells |`)
-p(`| Read 100k rows | ${fmtMs(r100('our-excel')?.ms)} (rank ${rank(okR, 'our-excel')}/${okR.length}); rows API ${fmtMs(r100('our-excel/rows')?.ms)} (rank ${rank(okR, 'our-excel/rows')}) | ${bestR[0]}: ${fmtMs(bestR[1][100000].ms)} | same input file for everyone |`)
+p(`| Write 100k rows | ${fmtMs(w100('excel-forge')?.ms)} (rank ${rank(okW, 'excel-forge')}/${okW.length}); rows API ${fmtMs(w100('excel-forge/rows')?.ms)} (rank ${rank(okW, 'excel-forge/rows')}) | ${bestW[0]}: ${fmtMs(bestW[1][100000].ms)} | 12 columns, 1.2M cells |`)
+p(`| Read 100k rows | ${fmtMs(r100('excel-forge')?.ms)} (rank ${rank(okR, 'excel-forge')}/${okR.length}); rows API ${fmtMs(r100('excel-forge/rows')?.ms)} (rank ${rank(okR, 'excel-forge/rows')}) | ${bestR[0]}: ${fmtMs(bestR[1][100000].ms)} | same input file for everyone |`)
 const memW = [...okW].sort((a, b) => a[1][100000].peakRssMb - b[1][100000].peakRssMb)
 const memR = [...okR].sort((a, b) => a[1][100000].peakRssMb - b[1][100000].peakRssMb)
 const memAlt = (list) => list.find(([l]) => !isOurs(l))
-p(`| Peak memory, write 100k | ${Math.round(w100('our-excel').peakRssMb)} MB; rows API ${Math.round(w100('our-excel/rows').peakRssMb)} MB (rank ${rank(memW, 'our-excel/rows')}/${memW.length}) | ${memAlt(memW)[0]}: ${Math.round(memAlt(memW)[1][100000].peakRssMb)} MB | ExcelJS ${Math.round(w100('exceljs').peakRssMb)} MB |`)
-p(`| Peak memory, read 100k | ${Math.round(r100('our-excel').peakRssMb)} MB; rows API ${Math.round(r100('our-excel/rows').peakRssMb)} MB (rank ${rank(memR, 'our-excel/rows')}/${memR.length}) | ${memAlt(memR)[0]}: ${Math.round(memAlt(memR)[1][100000].peakRssMb)} MB | ExcelJS ${Math.round(r100('exceljs').peakRssMb)} MB |`)
-const ourW = sizes.find((s) => s.name === 'our-excel' && s.path === 'write')
-const ourR = sizes.find((s) => s.name === 'our-excel' && s.path === 'read')
+p(`| Peak memory, write 100k | ${Math.round(w100('excel-forge').peakRssMb)} MB; rows API ${Math.round(w100('excel-forge/rows').peakRssMb)} MB (rank ${rank(memW, 'excel-forge/rows')}/${memW.length}) | ${memAlt(memW)[0]}: ${Math.round(memAlt(memW)[1][100000].peakRssMb)} MB | ExcelJS ${Math.round(w100('exceljs').peakRssMb)} MB |`)
+p(`| Peak memory, read 100k | ${Math.round(r100('excel-forge').peakRssMb)} MB; rows API ${Math.round(r100('excel-forge/rows').peakRssMb)} MB (rank ${rank(memR, 'excel-forge/rows')}/${memR.length}) | ${memAlt(memR)[0]}: ${Math.round(memAlt(memR)[1][100000].peakRssMb)} MB | ExcelJS ${Math.round(r100('exceljs').peakRssMb)} MB |`)
+const ourW = sizes.find((s) => s.name === 'excel-forge' && s.path === 'write')
+const ourR = sizes.find((s) => s.name === 'excel-forge' && s.path === 'read')
 const writerSizes = sizes.filter((s) => !s.error && !isOurs(s.name) && s.path !== 'read').sort((a, b) => a.gzipKb - b.gzipKb)
 const readerSizes = sizes.filter((s) => !s.error && !isOurs(s.name) && s.path !== 'write').sort((a, b) => a.gzipKb - b.gzipKb)
-const rowsW = sizes.find((s) => s.name === 'our-excel/rows' && s.path === 'write')
-const rowsR = sizes.find((s) => s.name === 'our-excel/rows' && s.path === 'read')
+const rowsW = sizes.find((s) => s.name === 'excel-forge/rows' && s.path === 'write')
+const rowsR = sizes.find((s) => s.name === 'excel-forge/rows' && s.path === 'read')
 p(`| Browser bundle, styled export | ${ourW.gzipKb} KB gzip; rows API ${rowsW?.gzipKb} KB | ${writerSizes[0].name}: ${writerSizes[0].gzipKb} KB | ExcelJS ${sizes.find((s) => s.name === 'exceljs').gzipKb} KB |`)
 p(`| Browser bundle, reader | ${ourR.gzipKb} KB gzip; rows API ${rowsR?.gzipKb} KB | ${readerSizes[0].name}: ${readerSizes[0].gzipKb} KB | |`)
 p(`| Runtime dependencies | 0 | hucre: 0 | ExcelJS 9, SheetJS 7 |`)
 const sorted = LIBS.map((l, i) => [l, total[i]]).sort((a, b) => b[1] - a[1])
-p(`| Feature coverage (of ${count} features, ✅=1, 🟡=½) | ${ours} | ${sorted.filter(([l]) => l !== 'our-excel')[0][0]}: ${sorted.filter(([l]) => l !== 'our-excel')[0][1]} | rank ${sorted.findIndex(([l]) => l === 'our-excel') + 1} of ${LIBS.length} |`)
+p(`| Feature coverage (of ${count} features, ✅=1, 🟡=½) | ${ours} | ${sorted.filter(([l]) => l !== 'excel-forge')[0][0]}: ${sorted.filter(([l]) => l !== 'excel-forge')[0][1]} | rank ${sorted.findIndex(([l]) => l === 'excel-forge') + 1} of ${LIBS.length} |`)
 p()
 
 p('**Where we lead:** zero dependencies together with an ExcelJS-style mutable API *and* a 7–10 KB rows API; constant-memory streaming in both directions; low peak memory; CSP-safe; optional hardened-reader limits; style deduplication; and 41 generated demo templates (charts, chartex, pivots, review comments, encryption, images, conditional formatting, tables…); all 41 opened in Microsoft Excel (365) without a repair prompt on 2026-11-26 (the encrypted one with its password) (`npm run excel-check:templates`).')
@@ -85,7 +85,7 @@ p('## 2. Packages (live npm metadata)')
 p()
 p('| Package | Version | Released | License | Runtime deps | Dependency list | Types | Module |')
 p('|---|---|---|---|---:|---|---|---|')
-p(`| **our-excel** | 0.0.0 | (unreleased) | MIT | **0** | — | ✅ generated by tsc | ESM, ${subpaths} subpaths |`)
+p(`| **excel-forge** | 0.0.0 | (unreleased) | MIT | **0** | — | ✅ generated by tsc | ESM, ${subpaths} subpaths |`)
 for (const k of pkgs) p(`| ${k.pkg} | ${k.version} | ${k.released} | ${k.license} | ${k.deps} | ${k.depList || '—'} | ${k.types ? '✅' : '❌'} | ${k.module} |`)
 p()
 
@@ -97,12 +97,12 @@ p()
 p('| Library | Import | Minified | Gzip | Brotli | CSP-safe |')
 p('|---|---|---:|---:|---:|---|')
 for (const s of [...sizes].sort((a, b) => (a.gzipKb ?? 1e9) - (b.gzipKb ?? 1e9))) {
-  const name = s.name === 'our-excel' ? '**our-excel**' : s.name
+  const name = s.name === 'excel-forge' ? '**excel-forge**' : s.name
   p(s.error ? `| ${name} | ${s.path} | build failed | | | |` : `| ${name} | ${s.path} | ${s.minKb} KB | ${s.gzipKb} KB | ${s.brotliKb} KB | ${s.cspUnsafe ? '❌ eval / Function' : '✅'} |`)
 }
 p()
 if (moduleSizes.length) {
-  p('**our-excel import scenarios** (`npm run size`, same method; "budget" = the target from the specification):')
+  p('**excel-forge import scenarios** (`npm run size`, same method; "budget" = the target from the specification):')
   p()
   p('| Scenario | Minified | Gzip | Brotli | Budget (gzip) |')
   p('|---|---:|---:|---:|---:|')
@@ -124,7 +124,7 @@ for (const n of Object.keys(Object.values(bench.write)[0]).map(Number)) {
   const rows = libs.map((lib) => ({ lib, w: bench.write[lib]?.[n], r: bench.read[lib]?.[n] }))
   rows.sort((a, b) => (a.w?.ms ?? a.r?.ms ?? 1e12) - (b.w?.ms ?? b.r?.ms ?? 1e12))
   for (const { lib, w, r } of rows) {
-    const name = lib === 'our-excel' ? '**our-excel**' : lib
+    const name = lib === 'excel-forge' ? '**excel-forge**' : lib
     const wc = !w ? (lib === 'read-excel-file' ? '— (read-only library)' : '— (not measured)') : w.error ? `❌ ${w.error}` : fmtMs(w.ms)
     const rc = !r ? (lib === 'write-excel-file' ? '— (write-only library)' : '— (not measured; same reader as SheetJS)') : r.error ? `❌ ${r.error}` : fmtMs(r.ms)
     p(`| ${name} | ${wc} | ${w && !w.error ? fmtKb(w.sizeBytes) : ''} | ${w && !w.error ? `${Math.round(w.peakRssMb)} MB` : ''} | ${rc} | ${r && !r.error ? `${Math.round(r.peakRssMb)} MB` : ''} | ${r && !r.error ? (r.check === 'ok' ? '✅' : r.check) : ''} |`)
@@ -136,10 +136,10 @@ p()
 p('| Library | Writer load | Reader load |')
 p('|---|---:|---:|')
 for (const lib of [...new Set([...Object.keys(bench.write), ...Object.keys(bench.read)])]) {
-  p(`| ${lib === 'our-excel' ? '**our-excel**' : lib} | ${fmtMs(bench.write[lib]?.[1000]?.coldMs)} | ${fmtMs(bench.read[lib]?.[1000]?.coldMs)} |`)
+  p(`| ${lib === 'excel-forge' ? '**excel-forge**' : lib} | ${fmtMs(bench.write[lib]?.[1000]?.coldMs)} | ${fmtMs(bench.read[lib]?.[1000]?.coldMs)} |`)
 }
 p()
-p('Browser numbers for our-excel (Chrome, Web Worker, up to 1,000,000 rows) are in `docs/STATUS.md`.')
+p('Browser numbers for excel-forge (Chrome, Web Worker, up to 1,000,000 rows) are in `docs/STATUS.md`.')
 p()
 
 // ---------------------------------------------------------------- interop
@@ -173,7 +173,7 @@ p()
 for (const [title, rows] of SECTIONS) {
   p(`### ${title}`)
   p()
-  p(`| Feature | ${LIBS.map((l) => (l === 'our-excel' ? '**our-excel**' : l)).join(' | ')} | our-excel notes |`)
+  p(`| Feature | ${LIBS.map((l) => (l === 'excel-forge' ? '**excel-forge**' : l)).join(' | ')} | excel-forge notes |`)
   p(`|---|${LIBS.map(() => ':-:').join('|')}|---|`)
   for (const [feature, marks, note] of rows) {
     p(`| ${feature} | ${marks.split(' ').map((m) => MARK[m] ?? m).join(' | ')} | ${note ?? ''} |`)
@@ -184,7 +184,7 @@ p('### Coverage score')
 p()
 p(`| Library | Score (of ${count}) |`)
 p('|---|---:|')
-for (const [l, s] of sorted) p(`| ${l === 'our-excel' ? '**our-excel**' : l} | ${s} |`)
+for (const [l, s] of sorted) p(`| ${l === 'excel-forge' ? '**excel-forge**' : l} | ${s} |`)
 p()
 
 // ---------------------------------------------------------------- security
@@ -192,7 +192,7 @@ p('## 7. Security')
 p()
 p('| Library | Known issues in the npm version | Reader hardening |')
 p('|---|---|---|')
-p('| **our-excel** | none | entry count, per-entry/total size, compression ratio (checked while inflating), path traversal, duplicate names, no DTD/entities, XML depth/attribute/text limits, prototype-safe maps, typed errors for encrypted/legacy files |')
+p('| **excel-forge** | none | entry count, per-entry/total size, compression ratio (checked while inflating), path traversal, duplicate names, no DTD/entities, XML depth/attribute/text limits, prototype-safe maps, typed errors for encrypted/legacy files |')
 p('| xlsx (SheetJS) 0.18.5 | CVE-2023-30533 (prototype pollution), CVE-2024-22363 (ReDoS) — fixes only on the SheetJS CDN | regex-based parsing |')
 p('| xlsx-js-style | inherits the SheetJS 0.18 CVEs | — |')
 p('| exceljs 4.4.0 | deprecated packages in its dependency tree (uuid@8, inflight, glob@7, rimraf@2, fstream, lodash.isequal) | none |')

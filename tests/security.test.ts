@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   EncryptedWorkbookError, InvalidFileError, LimitExceededError, SecurityError, XmlParseError, createWorkbook,
-} from 'our-excel';
-import { readXlsx } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
+} from 'excel-forge';
+import { readXlsx } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
 import { writeZip } from '../src/lib/zip/writer';
 import { openZip } from '../src/lib/zip/reader';
 import { DEFAULT_LIMITS, SAFE_LIMITS } from '../src/lib/zip/limits';

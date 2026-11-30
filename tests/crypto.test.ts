@@ -1,11 +1,11 @@
 import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { CFB as SheetCfb } from 'xlsx';
-import { Workbook } from 'our-excel';
-import { decryptWorkbook, encryptWorkbook, isEncrypted } from 'our-excel/crypto';
-import { readXlsx } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
+import * as SheetCfb from 'cfb';
+import { Workbook } from 'excel-forge';
+import { decryptWorkbook, encryptWorkbook, isEncrypted } from 'excel-forge/crypto';
+import { readXlsx } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
 import { readCfb, writeCfb } from '../src/lib/cfb/index';
 import { EncryptedWorkbookError, InvalidValueError } from '../src/lib/core/errors';
 
@@ -15,7 +15,7 @@ interface SheetJsCfbApi {
   utils: { cfb_new(): unknown; cfb_add(cfb: unknown, path: string, data: Uint8Array): void };
   write(cfb: unknown, opts: { type: 'buffer' }): Uint8Array;
 }
-const CFB = SheetCfb as SheetJsCfbApi;
+const CFB = SheetCfb as unknown as SheetJsCfbApi;
 
 async function sampleXlsx(rows = 1): Promise<Uint8Array> {
   const wb = new Workbook();

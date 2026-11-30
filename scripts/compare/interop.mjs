@@ -45,7 +45,7 @@ for (const lib of ['exceljs', 'xlsx (SheetJS)', 'xlsx-js-style', 'write-excel-fi
   if (!existsSync(path)) continue
   let status
   try {
-    const rows = await readers['our-excel'](await readBytes(path))
+    const rows = await readers['excel-forge'](await readBytes(path))
     const exp = expected[1000]
     const last = rows[rows.length - 1] ?? []
     const dateOk = text(last[1]) === exp[1].toISOString().slice(0, 10)

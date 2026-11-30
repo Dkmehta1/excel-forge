@@ -1,5 +1,5 @@
 /**
- * Images in cells (`our-excel/cell-images`) — Excel 365 "Place in Cell": the picture is the cell's
+ * Images in cells (`excel-forge/cell-images`) — Excel 365 "Place in Cell": the picture is the cell's
  * value, sizes with the cell and sorts/filters with its row.
  *
  *   addCellImage(ws, 'B2', pngBytes, { alt: 'Product photo' });

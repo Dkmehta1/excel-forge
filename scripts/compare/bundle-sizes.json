@@ -1,6 +1,6 @@
 [
   {
-    "name": "our-excel",
+    "name": "excel-forge",
     "path": "write",
     "minKb": 82.7,
     "gzipKb": 25.8,
@@ -8,7 +8,7 @@
     "cspUnsafe": false
   },
   {
-    "name": "our-excel",
+    "name": "excel-forge",
     "path": "read",
     "minKb": 92.7,
     "gzipKb": 28,
@@ -16,7 +16,7 @@
     "cspUnsafe": false
   },
   {
-    "name": "our-excel/rows",
+    "name": "excel-forge/rows",
     "path": "write",
     "minKb": 19.7,
     "gzipKb": 7.3,
@@ -24,7 +24,7 @@
     "cspUnsafe": false
   },
   {
-    "name": "our-excel/rows",
+    "name": "excel-forge/rows",
     "path": "read",
     "minKb": 32.7,
     "gzipKb": 10.3,

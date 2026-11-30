@@ -1,6 +1,6 @@
-/** Typed errors. Every error thrown on purpose by the library extends OurExcelError. */
+/** Typed errors. Every error thrown on purpose by the library extends ExcelForgeError. */
 
-export class OurExcelError extends Error {
+export class ExcelForgeError extends Error {
   readonly code: string;
   constructor(code: string, message: string) {
     super(message);
@@ -9,43 +9,43 @@ export class OurExcelError extends Error {
   }
 }
 
-export class InvalidAddressError extends OurExcelError {
+export class InvalidAddressError extends ExcelForgeError {
   constructor(address: string) {
     super('INVALID_ADDRESS', `Invalid cell or range address: "${address}"`);
   }
 }
 
-export class InvalidSheetNameError extends OurExcelError {
+export class InvalidSheetNameError extends ExcelForgeError {
   constructor(name: string, reason: string) {
     super('INVALID_SHEET_NAME', `Invalid worksheet name "${name}": ${reason}`);
   }
 }
 
-export class DuplicateNameError extends OurExcelError {
+export class DuplicateNameError extends ExcelForgeError {
   constructor(kind: string, name: string) {
     super('DUPLICATE_NAME', `A ${kind} named "${name}" already exists`);
   }
 }
 
-export class InvalidValueError extends OurExcelError {
+export class InvalidValueError extends ExcelForgeError {
   constructor(message: string) {
     super('INVALID_VALUE', message);
   }
 }
 
-export class OverlappingMergeError extends OurExcelError {
+export class OverlappingMergeError extends ExcelForgeError {
   constructor(range: string, existing: string) {
     super('OVERLAPPING_MERGE', `Merge ${range} overlaps existing merge ${existing}`);
   }
 }
 
-export class InvalidDefinedNameError extends OurExcelError {
+export class InvalidDefinedNameError extends ExcelForgeError {
   constructor(name: string, reason: string) {
     super('INVALID_DEFINED_NAME', `Invalid defined name "${name}": ${reason}`);
   }
 }
 
-export class TooManyStylesError extends OurExcelError {
+export class TooManyStylesError extends ExcelForgeError {
   constructor(limit: number) {
     super('TOO_MANY_STYLES', `Excel supports at most ${limit} unique cell formats`);
   }
@@ -57,7 +57,7 @@ export interface ValidationIssue {
   readonly sheet?: string;
 }
 
-export class WorkbookValidationError extends OurExcelError {
+export class WorkbookValidationError extends ExcelForgeError {
   readonly issues: readonly ValidationIssue[];
   constructor(issues: readonly ValidationIssue[]) {
     const first = issues[0];
@@ -71,44 +71,44 @@ export class WorkbookValidationError extends OurExcelError {
 }
 
 /** The input is not a ZIP / XLSX package or the package is malformed. */
-export class InvalidFileError extends OurExcelError {
+export class InvalidFileError extends ExcelForgeError {
   constructor(message: string) {
     super('INVALID_FILE', message);
   }
 }
 
 /** A reader safety limit was exceeded (zip bomb, too many entries, XML too deep…). */
-export class LimitExceededError extends OurExcelError {
+export class LimitExceededError extends ExcelForgeError {
   constructor(message: string) {
     super('LIMIT_EXCEEDED', message);
   }
 }
 
 /** The input tried something unsafe (path traversal, DTD, reserved keys…). */
-export class SecurityError extends OurExcelError {
+export class SecurityError extends ExcelForgeError {
   constructor(message: string) {
     super('SECURITY', message);
   }
 }
 
-export class XmlParseError extends OurExcelError {
+export class XmlParseError extends ExcelForgeError {
   constructor(message: string, position: number) {
     super('XML_PARSE', `${message} (at offset ${position})`);
   }
 }
 
 /** Compound-file container: password-protected XLSX or legacy .xls. */
-export class EncryptedWorkbookError extends OurExcelError {
+export class EncryptedWorkbookError extends ExcelForgeError {
   constructor() {
     super(
       'ENCRYPTED_OR_LEGACY',
       'The file is an OLE compound document: either a password-protected workbook or a legacy .xls file. ' +
-        'Pass `{ password }` to readXlsx (or use decryptWorkbook from our-excel/crypto); read .xls files with readXls from our-excel/legacy.',
+        'Pass `{ password }` to readXlsx (or use decryptWorkbook from excel-forge/crypto); read .xls files with readXls from excel-forge/legacy.',
     );
   }
 }
 
-export class UnsupportedFeatureError extends OurExcelError {
+export class UnsupportedFeatureError extends ExcelForgeError {
   constructor(message: string) {
     super('UNSUPPORTED', message);
   }

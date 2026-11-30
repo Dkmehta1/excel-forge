@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { LimitExceededError, createWorkbook } from 'our-excel';
-import { readXlsx } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
-import { readRows } from 'our-excel/rows';
-import { streamRows } from 'our-excel/streaming';
+import { LimitExceededError, createWorkbook } from 'excel-forge';
+import { readXlsx } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
+import { readRows } from 'excel-forge/rows';
+import { streamRows } from 'excel-forge/streaming';
 import { readPlainSharedStrings, streamSharedStringsXml, streamSheetXml } from '../src/lib/reader/xml-stream';
 import { scanSheetData } from '../src/lib/reader/sheet-data-fast';
 import { SAFE_LIMITS } from '../src/lib/zip/limits';

@@ -12,7 +12,7 @@ import {
   parseAddress,
   parseRange,
   serialToDate,
-} from 'our-excel';
+} from 'excel-forge';
 
 describe('addresses', () => {
   it('converts columns both ways', () => {

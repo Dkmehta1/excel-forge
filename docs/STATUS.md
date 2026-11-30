@@ -28,7 +28,7 @@ All built and tested (see the README "Feature modules"): core, writer, reader, s
 protection, print, conditional formatting, comments (notes + threaded), images (floating, in-cell, SVG),
 charts (incl. combo, radar, bubble, stock, chartex), shapes, sparklines, filters, pivots (create + pass-through),
 named styles and checkboxes, streaming, CSV, number-format rendering, encryption (`{ password }`),
-legacy formats (.xls / .xlsb / .ods), lossless pass-through, formula engine (`our-excel/formula`),
+legacy formats (.xls / .xlsb / .ods), lossless pass-through, formula engine (`excel-forge/formula`),
 dynamic arrays, durations. Feature matrix: **84.5 / 85** (`scripts/compare/features.mjs`).
 
 ## Bundle size — `npm run size`, minified + gzip -9
@@ -58,7 +58,7 @@ in these figures.
 | 10,000 | 357 ms | 35 MB | 310 ms | 28 MB |
 | 100,000 | 1.96 s | 128 MB | 998 ms | 201 MB |
 
-Rows API (`our-excel/rows`) at 100,000 rows: write 1.79 s / 90 MB, read 889 ms / 156 MB.
+Rows API (`excel-forge/rows`) at 100,000 rows: write 1.79 s / 90 MB, read 889 ms / 156 MB.
 
 At 100,000 rows we are second fastest of the measured libraries for write and read (rows API first), with the
 lowest peak memory. About half of the write time is native zlib; reading is dominated by XML parsing, which is

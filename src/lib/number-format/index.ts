@@ -1,5 +1,5 @@
 /**
- * Number-format renderer (`our-excel/number-format`): the text Excel would display for a value
+ * Number-format renderer (`excel-forge/number-format`): the text Excel would display for a value
  * and a format code — `formatValue(1234.5, '#,##0.00 "USD"')` → "1,234.50 USD".
  *
  * Supports: up to 4 sections and [conditions]; 0 # ? placeholders; thousands separators and

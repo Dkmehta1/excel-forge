@@ -1,8 +1,8 @@
 ﻿import { describe, expect, it } from 'vitest';
-import { Workbook, getDuration, setDuration } from 'our-excel';
-import { readXlsx } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
-import { formatValue } from 'our-excel/number-format';
+import { Workbook, getDuration, setDuration } from 'excel-forge';
+import { readXlsx } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
+import { formatValue } from 'excel-forge/number-format';
 
 describe('durations', () => {
   it('stores elapsed time with [h]:mm:ss and reads it back as milliseconds', async () => {

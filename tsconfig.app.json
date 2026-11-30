@@ -18,8 +18,8 @@
 
     /* The playground imports the library the way an app imports the package. */
     "paths": {
-      "our-excel": ["./src/lib/entries/index.ts"],
-      "our-excel/*": ["./src/lib/entries/*.ts"]
+      "excel-forge": ["./src/lib/entries/index.ts"],
+      "excel-forge/*": ["./src/lib/entries/*.ts"]
     },
 
     /* Linting */

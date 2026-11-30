@@ -1,14 +1,14 @@
 /** Turns a Workbook into a small, serialisable preview (computed inside the worker). */
-import { valueToText } from 'our-excel';
-import { formatValue } from 'our-excel/number-format';
-import type { CellValue, Color, Workbook } from 'our-excel';
-import { getTables } from 'our-excel/tables';
-import { getDataValidations } from 'our-excel/validation';
-import { getSheetProtection } from 'our-excel/protection';
-import { getPageSetup } from 'our-excel/print';
-import { listSheets, streamRows } from 'our-excel/streaming';
-import type { StreamValue } from 'our-excel/streaming';
-import type { ReaderLimits } from 'our-excel/reader';
+import { valueToText } from 'excel-forge';
+import { formatValue } from 'excel-forge/number-format';
+import type { CellValue, Color, Workbook } from 'excel-forge';
+import { getTables } from 'excel-forge/tables';
+import { getDataValidations } from 'excel-forge/validation';
+import { getSheetProtection } from 'excel-forge/protection';
+import { getPageSetup } from 'excel-forge/print';
+import { listSheets, streamRows } from 'excel-forge/streaming';
+import type { StreamValue } from 'excel-forge/streaming';
+import type { ReaderLimits } from 'excel-forge/reader';
 
 export interface PreviewCell {
   readonly t: string;

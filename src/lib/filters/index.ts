@@ -1,5 +1,5 @@
 /**
- * AutoFilter criteria and sort state (`our-excel/filters`): value lists, custom conditions,
+ * AutoFilter criteria and sort state (`excel-forge/filters`): value lists, custom conditions,
  * top/bottom N, plus sort conditions. With `apply` (default) the rows that do not match are hidden,
  * which is what Excel shows for a filtered sheet.
  */

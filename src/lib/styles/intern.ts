@@ -206,7 +206,7 @@ export class StylePool {
     let xfId = 0;
     if (norm.name) {
       const i = this.named.findIndex((n) => n.name.toLowerCase() === (norm.name as string).toLowerCase());
-      if (i < 0) throw new InvalidValueError(`Unknown named style "${norm.name}" — register it first (addBuiltinStyles / addNamedStyle in our-excel/styles)`);
+      if (i < 0) throw new InvalidValueError(`Unknown named style "${norm.name}" — register it first (addBuiltinStyles / addNamedStyle in excel-forge/styles)`);
       eff = { ...(this.named[i] as NamedStyleRecord).base, ...norm };
       xfId = i + 1;
     }

@@ -1,5 +1,5 @@
 /**
- * Pivot tables (`our-excel/pivots`): create a pivot table from a worksheet range.
+ * Pivot tables (`excel-forge/pivots`): create a pivot table from a worksheet range.
  *
  *   addPivotTable(report, {
  *     source: 'Sales!$A$1:$E$5000', anchor: 'A3',

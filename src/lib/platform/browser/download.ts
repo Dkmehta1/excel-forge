@@ -1,4 +1,4 @@
-/** Browser-only helpers (`our-excel/browser`). */
+/** Browser-only helpers (`excel-forge/browser`). */
 
 export const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 

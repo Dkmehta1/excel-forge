@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { WorkbookValidationError, createWorkbook } from 'our-excel';
-import type { CellValue } from 'our-excel';
-import { readXlsx } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
+import { WorkbookValidationError, createWorkbook } from 'excel-forge';
+import type { CellValue } from 'excel-forge';
+import { readXlsx } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
 import { partNames, partText } from './helpers';
 
 describe('writer output', () => {
