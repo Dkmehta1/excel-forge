@@ -2,11 +2,11 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   excelFormulaToOds, odsFormulaToExcel, readOds, readSpreadsheet, readXls, readXlsb, sniffSpreadsheet, writeOds,
-} from 'our-excel/legacy';
-import { EncryptedWorkbookError, InvalidFileError, LimitExceededError, Workbook, isFormula } from 'our-excel';
-import type { CellValue } from 'our-excel';
-import { readXlsx } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
+} from 'excel-forge/legacy';
+import { EncryptedWorkbookError, InvalidFileError, LimitExceededError, Workbook, isFormula } from 'excel-forge';
+import type { CellValue } from 'excel-forge';
+import { readXlsx } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
 import { writeCfb } from '../src/lib/cfb/index';
 import { writeZip } from '../src/lib/zip/writer';
 

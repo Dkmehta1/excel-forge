@@ -1,8 +1,8 @@
 ﻿import { describe, expect, it } from 'vitest';
-import { createWorkbook } from 'our-excel';
-import { readXlsx } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
-import { addSparklines, getSparklines, sparklinesReader } from 'our-excel/sparklines';
+import { createWorkbook } from 'excel-forge';
+import { readXlsx } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
+import { addSparklines, getSparklines, sparklinesReader } from 'excel-forge/sparklines';
 import { partText } from './helpers';
 
 describe('sparklines', () => {

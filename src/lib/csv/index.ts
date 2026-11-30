@@ -1,5 +1,5 @@
 /**
- * CSV (`our-excel/csv`): RFC 4180 parsing and writing, plus worksheet ⇄ CSV helpers.
+ * CSV (`excel-forge/csv`): RFC 4180 parsing and writing, plus worksheet ⇄ CSV helpers.
  * Linear-time state machine (no regex on input). Handles quotes, escaped quotes, CR/LF/CRLF,
  * newlines inside quoted fields and a UTF-8 BOM.
  */

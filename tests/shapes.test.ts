@@ -1,10 +1,10 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { Workbook } from 'our-excel';
-import { readXlsx } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
-import { addShape, addTextBox, getShapes, shapesReader } from 'our-excel/shapes';
-import { addChart, chartsReader, getCharts } from 'our-excel/charts';
+import { Workbook } from 'excel-forge';
+import { readXlsx } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
+import { addShape, addTextBox, getShapes, shapesReader } from 'excel-forge/shapes';
+import { addChart, chartsReader, getCharts } from 'excel-forge/charts';
 import { partText } from './helpers';
 
 describe('shapes & text boxes', () => {

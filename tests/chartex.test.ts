@@ -1,11 +1,11 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { Workbook } from 'our-excel';
-import { readXlsx } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
-import { addChartEx, chartExReader, getChartExs } from 'our-excel/chartex';
-import { getShapes, shapesReader } from 'our-excel/shapes';
-import { chartsReader, getCharts } from 'our-excel/charts';
+import { Workbook } from 'excel-forge';
+import { readXlsx } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
+import { addChartEx, chartExReader, getChartExs } from 'excel-forge/chartex';
+import { getShapes, shapesReader } from 'excel-forge/shapes';
+import { chartsReader, getCharts } from 'excel-forge/charts';
 import { partText } from './helpers';
 
 function book(): Workbook {

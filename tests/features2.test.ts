@@ -1,11 +1,11 @@
 import ExcelJS from 'exceljs';
 import { describe, expect, it } from 'vitest';
-import { createWorkbook } from 'our-excel';
-import { readXlsx } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
-import { addConditionalFormat, conditionalFormattingReader, getConditionalFormats } from 'our-excel/conditional-formatting';
-import { addNote, getNotes, notesReader } from 'our-excel/comments';
-import { addImage, detectImageType, getImages, imageSize, imagesReader } from 'our-excel/images';
+import { createWorkbook } from 'excel-forge';
+import { readXlsx } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
+import { addConditionalFormat, conditionalFormattingReader, getConditionalFormats } from 'excel-forge/conditional-formatting';
+import { addNote, getNotes, notesReader } from 'excel-forge/comments';
+import { addImage, detectImageType, getImages, imageSize, imagesReader } from 'excel-forge/images';
 import { partNames, partText } from './helpers';
 
 const PNG_1x1 = Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='), (c) => c.charCodeAt(0));

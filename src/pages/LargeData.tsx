@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { downloadWorkbook } from 'our-excel/browser';
+import { downloadWorkbook } from 'excel-forge/browser';
 import { formatBytes, ms, runInWorker } from '../workerClient';
 import type { WorkbookPreview } from '../demos/preview';
 import { Preview } from '../components/Preview';
@@ -83,7 +83,7 @@ export function LargeDataPage() {
           </label>
         ))}
       </fieldset>
-      <p className="muted small">Writes use <code>compactRefs</code> (omits the optional cell reference on consecutive cells: about half the file size, faster write and read; some third-party readers such as ExcelJS need the default). 500k and 1M rows build the whole workbook in memory, so they take tens of seconds and a lot of memory. The read-back streams the sheet XML in blocks, so a ~440 MB sheet part is fine; use our-excel/streaming for constant memory.</p>
+      <p className="muted small">Writes use <code>compactRefs</code> (omits the optional cell reference on consecutive cells: about half the file size, faster write and read; some third-party readers such as ExcelJS need the default). 500k and 1M rows build the whole workbook in memory, so they take tens of seconds and a lot of memory. The read-back streams the sheet XML in blocks, so a ~440 MB sheet part is fine; use excel-forge/streaming for constant memory.</p>
       <div className="row">
         <button onClick={start} disabled={busy !== null || selected.length === 0}>{busy ? `Running ${busy}` : 'Run benchmark'}</button>
         {runs.length > 0 && <button className="secondary" onClick={() => setRuns([])} disabled={busy !== null}>Clear results</button>}

@@ -115,7 +115,7 @@ export function appPropsXml(wb: Workbook): string {
   return (
     `${XML_DECLARATION}<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" ` +
     'xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">' +
-    '<Application>our-excel</Application>' +
+    '<Application>excel-forge</Application>' +
     (p.manager ? `<Manager>${escapeText(p.manager)}</Manager>` : '') +
     (p.company ? `<Company>${escapeText(p.company)}</Company>` : '') +
     '</Properties>'

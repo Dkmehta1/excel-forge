@@ -1,0 +1,23 @@
+# The package is published from dist-lib/ (see scripts/write-lib-manifest.mjs, which also sets a "files"
+# whitelist). This file is a safety net in case `npm pack` / `npm publish` is ever run from the repo root.
+examples/
+**/templates/
+*.xlsx
+*.xls
+*.csv
+tests/
+scripts/
+docs/
+src/
+public/
+.github/
+dist/
+node_modules/
+coverage/
+index.html
+EXCEL_PACKAGE_MASTER_PLAN.md
+eslint.config.js
+vite.config.ts
+vite.lib.config.ts
+tsconfig*.json
+*.tgz

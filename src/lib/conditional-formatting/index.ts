@@ -1,5 +1,5 @@
 /**
- * Conditional formatting (`our-excel/conditional-formatting`): cell-value, expression, text,
+ * Conditional formatting (`excel-forge/conditional-formatting`): cell-value, expression, text,
  * date-period, blanks/errors, duplicates/unique, top/bottom, above/below average rules with a
  * style, plus color scales, data bars and icon sets.
  */

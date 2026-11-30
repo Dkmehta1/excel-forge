@@ -1,8 +1,8 @@
 ﻿import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { readXlsx } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
-import { passthrough } from 'our-excel/passthrough';
+import { readXlsx } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
+import { passthrough } from 'excel-forge/passthrough';
 import { partNames, partText } from './helpers';
 
 const fixture = new Uint8Array(readFileSync(new URL('./fixtures/pivot-extlink.xlsx', import.meta.url)));

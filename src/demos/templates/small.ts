@@ -1,12 +1,12 @@
 /** Small-data demo templates (tens to a few thousand rows). Built only with our package. */
-import { createWorkbook, timeToSerial } from 'our-excel';
-import type { CellValue, Style, Workbook } from 'our-excel';
-import { addDataValidation } from 'our-excel/validation';
-import { addTable } from 'our-excel/tables';
-import { protectSheet } from 'our-excel/protection';
-import { addNote } from 'our-excel/comments';
-import { addSparklines } from 'our-excel/sparklines';
-import { PaperSize, addRowBreak, setPageSetup, setPrintArea, setPrintTitles } from 'our-excel/print';
+import { createWorkbook, timeToSerial } from 'excel-forge';
+import type { CellValue, Style, Workbook } from 'excel-forge';
+import { addDataValidation } from 'excel-forge/validation';
+import { addTable } from 'excel-forge/tables';
+import { protectSheet } from 'excel-forge/protection';
+import { addNote } from 'excel-forge/comments';
+import { addSparklines } from 'excel-forge/sparklines';
+import { PaperSize, addRowBreak, setPageSetup, setPrintArea, setPrintTitles } from 'excel-forge/print';
 import {
   CATEGORIES, DEPARTMENTS, EXPENSE_CATEGORIES, MONTH_NAMES, PAYMENT_METHODS, REGIONS,
   customers, employees, expenses, monthlyMetrics, orders, products,

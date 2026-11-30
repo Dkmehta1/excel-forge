@@ -1,5 +1,5 @@
 /**
- * Tables / ListObjects (`our-excel/tables`): name, range, header row, totals row with SUBTOTAL
+ * Tables / ListObjects (`excel-forge/tables`): name, range, header row, totals row with SUBTOTAL
  * formulas, built-in table styles, banded rows/columns, filter buttons.
  *
  * Guards against Excel's "repair" triggers: invalid or duplicate names (workbook-wide,

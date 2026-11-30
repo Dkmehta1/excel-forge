@@ -1,8 +1,8 @@
 ﻿import { describe, expect, it } from 'vitest';
-import { createWorkbook } from 'our-excel';
-import { readXlsx } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
-import { filtersReader, getAutoFilter, setAutoFilter } from 'our-excel/filters';
+import { createWorkbook } from 'excel-forge';
+import { readXlsx } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
+import { filtersReader, getAutoFilter, setAutoFilter } from 'excel-forge/filters';
 import { partText } from './helpers';
 
 function data() {

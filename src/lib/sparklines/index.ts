@@ -1,5 +1,5 @@
 /**
- * Sparklines (`our-excel/sparklines`): tiny line, column and win/loss charts inside cells
+ * Sparklines (`excel-forge/sparklines`): tiny line, column and win/loss charts inside cells
  * (Excel 2010+ x14 extension). One group shares type and colours; each sparkline maps a data
  * range to a location cell.
  */

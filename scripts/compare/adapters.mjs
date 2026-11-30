@@ -39,7 +39,7 @@ export function makeRows(n) {
 const toU8 = (b) => (b instanceof Uint8Array ? b : new Uint8Array(b))
 
 export const writers = {
-  'our-excel': async (rows) => {
+  'excel-forge': async (rows) => {
     const { createWorkbook } = await import('../../dist-lib/index.js')
     const { writeXlsx } = await import('../../dist-lib/writer.js')
     const wb = createWorkbook()
@@ -47,7 +47,7 @@ export const writers = {
     for (const row of rows) ws.addRow(row)
     return writeXlsx(wb)
   },
-  'our-excel/rows': async (rows) => {
+  'excel-forge/rows': async (rows) => {
     const { writeRows } = await import('../../dist-lib/rows.js')
     return writeRows([{ name: 'Orders', rows }])
   },
@@ -104,12 +104,12 @@ export const writers = {
 
 /** Each reader returns a 2D array (or array-likes) of the first sheet. */
 export const readers = {
-  'our-excel': async (bytes) => {
+  'excel-forge': async (bytes) => {
     const { readXlsx } = await import('../../dist-lib/reader.js')
     const wb = await readXlsx(bytes)
     return [...wb.worksheets[0].rows()].map((r) => r.values)
   },
-  'our-excel/rows': async (bytes) => {
+  'excel-forge/rows': async (bytes) => {
     const { readRows } = await import('../../dist-lib/rows.js')
     return (await readRows(bytes, { sheet: 0 }))[0].rows
   },

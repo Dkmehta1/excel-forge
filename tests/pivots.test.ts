@@ -1,10 +1,10 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { Workbook } from 'our-excel';
-import { readXlsx } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
-import { addPivotTable } from 'our-excel/pivots';
-import { passthrough } from 'our-excel/passthrough';
+import { Workbook } from 'excel-forge';
+import { readXlsx } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
+import { addPivotTable } from 'excel-forge/pivots';
+import { passthrough } from 'excel-forge/passthrough';
 import { partNames, partText } from './helpers';
 
 function sales(): Workbook {

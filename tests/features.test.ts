@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { InvalidValueError, WorkbookValidationError, createWorkbook } from 'our-excel';
-import { readXlsx } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
-import { addTable, getTables, tablesReader } from 'our-excel/tables';
-import { getSheetProtection, protectSheet, protectionReader } from 'our-excel/protection';
+import { InvalidValueError, WorkbookValidationError, createWorkbook } from 'excel-forge';
+import { readXlsx } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
+import { addTable, getTables, tablesReader } from 'excel-forge/tables';
+import { getSheetProtection, protectSheet, protectionReader } from 'excel-forge/protection';
 import {
   PaperSize, addColumnBreak, addRowBreak, getPageBreaks, getPageSetup, printReader, setPageSetup, setPrintArea, setPrintTitles,
-} from 'our-excel/print';
+} from 'excel-forge/print';
 import { legacyPasswordHash } from '../src/lib/core/password';
 import { partNames, partText } from './helpers';
 

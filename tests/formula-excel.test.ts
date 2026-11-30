@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { dateToSerial, isCellError, isFormula } from 'our-excel';
-import type { ScalarValue } from 'our-excel';
-import { readXlsx } from 'our-excel/reader';
-import { evaluateWorkbook } from 'our-excel/formula';
+import { dateToSerial, isCellError, isFormula } from 'excel-forge';
+import type { ScalarValue } from 'excel-forge';
+import { readXlsx } from 'excel-forge/reader';
+import { evaluateWorkbook } from 'excel-forge/formula';
 
 // Built by tests/fixtures/formula-golden.ps1 with Excel 2016 (formulas listed in formula-golden.txt).
 const fixture = new Uint8Array(readFileSync(new URL('./fixtures/formula-golden.xlsx', import.meta.url)));

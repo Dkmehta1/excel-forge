@@ -1,5 +1,5 @@
 /**
- * Data validation (`our-excel/validation`). Plugged in through the extension registry: apps that
+ * Data validation (`excel-forge/validation`). Plugged in through the extension registry: apps that
  * never call `addDataValidation` don't ship this code.
  *
  * Identical rules are merged into one `<dataValidation>` with a multi-range `sqref`

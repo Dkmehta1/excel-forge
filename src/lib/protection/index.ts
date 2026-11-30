@@ -1,5 +1,5 @@
 /**
- * Sheet protection (`our-excel/protection`). Cells stay editable only where their style has
+ * Sheet protection (`excel-forge/protection`). Cells stay editable only where their style has
  * `protection: { locked: false }`. Workbook structure protection is `workbook.protection`.
  *
  * Passwords use Excel's legacy hash: protection deters accidental edits, it is not security.

@@ -1,5 +1,5 @@
 /**
- * Cell notes / comments (`our-excel/comments`): the classic yellow notes, with author, rich text,
+ * Cell notes / comments (`excel-forge/comments`): the classic yellow notes, with author, rich text,
  * box size and visibility. Written as a comments part plus the legacy VML drawing Excel uses to
  * render the boxes; read back from the comments part.
  */

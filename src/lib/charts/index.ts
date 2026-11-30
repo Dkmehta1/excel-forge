@@ -1,5 +1,5 @@
 /**
- * Charts (`our-excel/charts`): column, bar, line, area, pie, doughnut, scatter, radar, bubble and stock
+ * Charts (`excel-forge/charts`): column, bar, line, area, pie, doughnut, scatter, radar, bubble and stock
  * charts, combo charts (per-series type) and a secondary value axis, with
  * title, legend, axis titles/number formats/min-max, stacking, data labels, series colors and
  * smooth lines. Series reference worksheet ranges; cached values are written from the workbook so

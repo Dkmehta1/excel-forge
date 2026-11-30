@@ -1,8 +1,8 @@
 /**
- * `our-excel/rows` — the lightweight path for the two most common jobs: export a table to .xlsx
+ * `excel-forge/rows` — the lightweight path for the two most common jobs: export a table to .xlsx
  * and read the rows out of an .xlsx. Plain arrays in, plain arrays out; no object model, so the
  * bundle stays small and both directions are fast. Same ZIP/XML engine and safety limits as the
- * full reader/writer. Use `our-excel` + `our-excel/writer` when you need rich formatting.
+ * full reader/writer. Use `excel-forge` + `excel-forge/writer` when you need rich formatting.
  */
 import { columnToLetters, refColumn } from '../core/address';
 import { serialToDate } from '../core/date';

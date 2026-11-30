@@ -1,4 +1,4 @@
-/** Node-only helpers (`our-excel/node`). The only place allowed to import `node:*`. */
+/** Node-only helpers (`excel-forge/node`). The only place allowed to import `node:*`. */
 import { readFile, writeFile } from 'node:fs/promises';
 import type { Workbook } from '../../core/workbook';
 import { readXlsx } from '../../reader/index';

@@ -1,7 +1,7 @@
 ﻿import { describe, expect, it } from 'vitest';
-import { readXlsx } from 'our-excel/reader';
-import { readRows, writeRows } from 'our-excel/rows';
-import { createStreamingWriter, streamRows } from 'our-excel/streaming';
+import { readXlsx } from 'excel-forge/reader';
+import { readRows, writeRows } from 'excel-forge/rows';
+import { createStreamingWriter, streamRows } from 'excel-forge/streaming';
 
 const d = (i: number): Date => new Date(Date.UTC(2026, 0, 1 + (i % 365)));
 

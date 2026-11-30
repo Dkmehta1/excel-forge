@@ -1,14 +1,14 @@
 /** Advanced feature templates (36–41): newer chart types, pivots, collaboration, modern formulas, encryption. */
-import { createWorkbook, fillFormula, setDuration } from 'our-excel';
-import type { Workbook } from 'our-excel';
-import { writeXlsx } from 'our-excel/writer';
-import { addChart } from 'our-excel/charts';
-import { addChartEx } from 'our-excel/chartex';
-import { addPivotTable } from 'our-excel/pivots';
-import { addShape, addTextBox } from 'our-excel/shapes';
-import { addThreadedComment } from 'our-excel/comments';
-import { addNamedStyle, checkbox, addBuiltinStyles } from 'our-excel/styles';
-import { addCellImage } from 'our-excel/cell-images';
+import { createWorkbook, fillFormula, setDuration } from 'excel-forge';
+import type { Workbook } from 'excel-forge';
+import { writeXlsx } from 'excel-forge/writer';
+import { addChart } from 'excel-forge/charts';
+import { addChartEx } from 'excel-forge/chartex';
+import { addPivotTable } from 'excel-forge/pivots';
+import { addShape, addTextBox } from 'excel-forge/shapes';
+import { addThreadedComment } from 'excel-forge/comments';
+import { addNamedStyle, checkbox, addBuiltinStyles } from 'excel-forge/styles';
+import { addCellImage } from 'excel-forge/cell-images';
 import { MONTH_NAMES, REGIONS, rng } from '../data';
 import { thumbnailPng } from '../png';
 import { FMT, formats, header, meta, title, widths } from './kit';

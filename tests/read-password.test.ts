@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { Workbook, EncryptedWorkbookError } from 'our-excel';
-import { readXlsx } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
-import { encryptWorkbook } from 'our-excel/crypto';
+import { Workbook, EncryptedWorkbookError } from 'excel-forge';
+import { readXlsx } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
+import { encryptWorkbook } from 'excel-forge/crypto';
 
 describe('readXlsx({ password })', () => {
   it('opens Excel-encrypted and our encrypted workbooks', async () => {

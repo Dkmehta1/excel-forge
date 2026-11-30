@@ -1,8 +1,8 @@
 /** RT-PERF-100K / RT-STACK: large workbooks complete without stack overflow. Timings are logged. */
 import { describe, expect, it } from 'vitest';
-import { createWorkbook } from 'our-excel';
-import { readXlsx } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
+import { createWorkbook } from 'excel-forge';
+import { readXlsx } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
 
 describe('large workbooks', () => {
   it('writes and reads 100k rows × 10 columns', async () => {

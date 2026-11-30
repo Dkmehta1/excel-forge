@@ -5,16 +5,16 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { createWorkbook } from 'our-excel';
-import type { Workbook } from 'our-excel';
-import { readXlsx } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
-import { addDataValidation } from 'our-excel/validation';
+import { createWorkbook } from 'excel-forge';
+import type { Workbook } from 'excel-forge';
+import { readXlsx } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
+import { addDataValidation } from 'excel-forge/validation';
 
 const outDir = fileURLToPath(new URL('./output/', import.meta.url));
 
 function basic(): Workbook {
-  const wb = createWorkbook({ creator: 'our-excel golden' });
+  const wb = createWorkbook({ creator: 'excel-forge golden' });
   const ws = wb.addWorksheet('Basic');
   ws.addRow(['Text', 'Number', 'Boolean', 'Date', 'Formula', 'Error']);
   ws.addRow(['hello', 42.5, true, new Date(Date.UTC(2026, 10, 23)), { formula: 'B2*2', result: 85 }, { error: '#N/A' }]);
@@ -26,7 +26,7 @@ function basic(): Workbook {
 }
 
 function styled(): Workbook {
-  const wb = createWorkbook({ creator: 'our-excel golden', title: 'Styled report' });
+  const wb = createWorkbook({ creator: 'excel-forge golden', title: 'Styled report' });
   const ws = wb.addWorksheet('Report', { tabColor: '#4472C4' });
   ws.mergeCells('A1:F1');
   ws.getCell('A1').value = 'Quarterly revenue';

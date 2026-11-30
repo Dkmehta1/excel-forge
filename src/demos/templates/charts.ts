@@ -1,9 +1,9 @@
 /** Chart demo templates (22–25). Charts reference live cells: edit a number and the chart updates. */
-import { createWorkbook } from 'our-excel';
-import type { Workbook } from 'our-excel';
-import { addChart } from 'our-excel/charts';
-import { addConditionalFormat } from 'our-excel/conditional-formatting';
-import { addImage } from 'our-excel/images';
+import { createWorkbook } from 'excel-forge';
+import type { Workbook } from 'excel-forge';
+import { addChart } from 'excel-forge/charts';
+import { addConditionalFormat } from 'excel-forge/conditional-formatting';
+import { addImage } from 'excel-forge/images';
 import { CATEGORIES, MONTH_NAMES, REGIONS, monthlyMetrics, products, rng } from '../data';
 import { logoPng } from '../png';
 import { BRAND, FMT, formats, header, meta, title, widths } from './kit';

@@ -1,7 +1,7 @@
 /** Huge-data demo templates. Row counts are parameters so the playground can scale them. */
-import { createWorkbook } from 'our-excel';
-import { createStreamingWriter } from 'our-excel/streaming';
-import type { Style, Workbook } from 'our-excel';
+import { createWorkbook } from 'excel-forge';
+import { createStreamingWriter } from 'excel-forge/streaming';
+import type { Style, Workbook } from 'excel-forge';
 import { orderStream } from '../data';
 import { BAND, FMT, header, meta, widths } from './kit';
 

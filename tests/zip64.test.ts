@@ -1,7 +1,7 @@
 ﻿import { describe, expect, it } from 'vitest';
-import { createWorkbook } from 'our-excel';
-import { readXlsx } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
+import { createWorkbook } from 'excel-forge';
+import { readXlsx } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
 import { assembleZip, compressEntry, writeZip } from '../src/lib/zip/writer';
 import { openZip } from '../src/lib/zip/reader';
 import { DEFAULT_LIMITS } from '../src/lib/zip/limits';

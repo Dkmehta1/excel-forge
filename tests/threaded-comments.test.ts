@@ -1,9 +1,9 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { Workbook } from 'our-excel';
-import { readXlsx } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
-import { addNote, addThreadedComment, getNotes, getThreadedComments, notesReader, replyToComment } from 'our-excel/comments';
+import { Workbook } from 'excel-forge';
+import { readXlsx } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
+import { addNote, addThreadedComment, getNotes, getThreadedComments, notesReader, replyToComment } from 'excel-forge/comments';
 import { partNames, partText } from './helpers';
 
 describe('threaded comments', () => {

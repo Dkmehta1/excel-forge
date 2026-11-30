@@ -1,13 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { CFB as SheetCfb } from 'xlsx';
+import * as SheetCfb from 'cfb';
 import { readCfb, writeCfb } from '../src/lib/cfb/index';
 import { InvalidFileError } from '../src/lib/core/errors';
 
 interface SheetJsCfb {
   read(data: Uint8Array, opts: { type: 'buffer' }): { FullPaths: string[]; FileIndex: { type: number; content?: ArrayLike<number> }[] };
 }
-const CFB = SheetCfb as SheetJsCfb;
+const CFB = SheetCfb as unknown as SheetJsCfb;
 const END = 0xfffffffe;
 const FREE = 0xffffffff;
 const NONE = 0xffffffff;

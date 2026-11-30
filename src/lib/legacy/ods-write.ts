@@ -390,7 +390,7 @@ export async function writeOds(wb: Workbook, options: OdsWriteOptions = {}): Pro
   const iso = (d: Date): string => d.toISOString().replace(/\.\d{3}Z$/, 'Z');
   const metaEl = (tag: string, v: string | undefined): string => (v ? `<${tag}>${esc(v)}</${tag}>` : '');
   const meta =
-    `${HEAD}<office:document-meta ${NS}><office:meta><meta:generator>our-excel</meta:generator>` +
+    `${HEAD}<office:document-meta ${NS}><office:meta><meta:generator>excel-forge</meta:generator>` +
     metaEl('dc:title', p.title) + metaEl('dc:subject', p.subject) + metaEl('dc:description', p.description) +
     metaEl('meta:keyword', p.keywords) + metaEl('meta:initial-creator', p.creator) + metaEl('dc:creator', p.lastModifiedBy ?? p.creator) +
     metaEl('meta:creation-date', p.created && iso(p.created)) + metaEl('dc:date', p.modified && iso(p.modified)) +

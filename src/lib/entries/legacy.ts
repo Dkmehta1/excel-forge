@@ -1,4 +1,4 @@
-/** `our-excel/legacy` — OpenDocument (.ods read/write), Excel binary (.xlsb) and Excel 97-2003 (.xls) readers. */
+/** `excel-forge/legacy` — OpenDocument (.ods read/write), Excel binary (.xlsb) and Excel 97-2003 (.xls) readers. */
 export { readOds } from '../legacy/ods';
 export { writeOds } from '../legacy/ods-write';
 export type { OdsWriteOptions } from '../legacy/ods-write';

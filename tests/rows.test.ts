@@ -1,14 +1,14 @@
 import ExcelJS from 'exceljs';
 import { describe, expect, it } from 'vitest';
-import { InvalidSheetNameError, InvalidValueError, createWorkbook } from 'our-excel';
-import { readXlsx } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
-import { readRows, writeRows } from 'our-excel/rows';
+import { InvalidSheetNameError, InvalidValueError, createWorkbook } from 'excel-forge';
+import { readXlsx } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
+import { readRows, writeRows } from 'excel-forge/rows';
 import { partText } from './helpers';
 
 const d = (y: number, m: number, day: number): Date => new Date(Date.UTC(y, m - 1, day));
 
-describe('our-excel/rows', () => {
+describe('excel-forge/rows', () => {
   it('writes plain rows and reads them back', async () => {
     const rows = [
       ['Name', 'Joined', 'Spend', 'Active', 'Formula', 'Error'],

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { createWorkbook } from 'our-excel';
-import { addWorksheetFromCsv, parseCsv, toCsv, worksheetToCsv } from 'our-excel/csv';
-import { formatValue } from 'our-excel/number-format';
+import { createWorkbook } from 'excel-forge';
+import { addWorksheetFromCsv, parseCsv, toCsv, worksheetToCsv } from 'excel-forge/csv';
+import { formatValue } from 'excel-forge/number-format';
 
 describe('csv', () => {
   it('parses RFC 4180: quotes, escaped quotes, CRLF, newlines in fields, BOM', () => {

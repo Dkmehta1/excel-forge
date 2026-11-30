@@ -1,5 +1,5 @@
 /** Shared styling helpers for demo templates. */
-import type { Style, Workbook, Worksheet } from 'our-excel';
+import type { Style, Workbook, Worksheet } from 'excel-forge';
 
 export const BRAND = '#1F4E79';
 export const BRAND_LIGHT = '#D9E1F2';
@@ -78,7 +78,7 @@ export function band(ws: Worksheet, from: number, to: number, cols: number): voi
 
 export function meta(wb: Workbook, titleText: string): Workbook {
   wb.properties.title = titleText;
-  wb.properties.creator = 'our-excel demo templates';
+  wb.properties.creator = 'excel-forge demo templates';
   wb.properties.company = 'Example Co.';
   return wb;
 }

@@ -1,5 +1,5 @@
 /**
- * Images (`our-excel/images`): PNG, JPEG and GIF pictures anchored to a cell (exact pixel size),
+ * Images (`excel-forge/images`): PNG, JPEG and GIF pictures anchored to a cell (exact pixel size),
  * stretched between two cells, or placed at an absolute position; alt text; read back with
  * `imagesReader`. Identical image bytes are stored once per file.
  */

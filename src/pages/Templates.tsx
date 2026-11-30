@@ -1,5 +1,5 @@
 import { memo, useDeferredValue, useState, useTransition } from 'react';
-import { downloadWorkbook } from 'our-excel/browser';
+import { downloadWorkbook } from 'excel-forge/browser';
 import { CATALOG } from '../demos/templates/catalog';
 import type { Category, TemplateMeta } from '../demos/templates/catalog';
 import type { WorkbookPreview } from '../demos/preview';

@@ -35,8 +35,8 @@
   ],
   "a": {
     "02-multiple-sheets.xlsx": {
-      "our-excel": "ok (10 rows)",
-      "our-excel/rows": "ok (11 rows)",
+      "excel-forge": "ok (10 rows)",
+      "excel-forge/rows": "ok (11 rows)",
       "exceljs": "ok (10 rows)",
       "xlsx (SheetJS)": "ok (11 rows)",
       "read-excel-file": "ok (11 rows)",
@@ -46,8 +46,8 @@
       "xlsx-populate": "ok (11 rows)"
     },
     "05-styled-report.xlsx": {
-      "our-excel": "ok (12 rows)",
-      "our-excel/rows": "ok (13 rows)",
+      "excel-forge": "ok (12 rows)",
+      "excel-forge/rows": "ok (13 rows)",
       "exceljs": "ok (12 rows)",
       "xlsx (SheetJS)": "ok (13 rows)",
       "read-excel-file": "ok (13 rows)",
@@ -57,8 +57,8 @@
       "xlsx-populate": "ok (13 rows)"
     },
     "13-sales-table.xlsx": {
-      "our-excel": "ok (122 rows)",
-      "our-excel/rows": "ok (122 rows)",
+      "excel-forge": "ok (122 rows)",
+      "excel-forge/rows": "ok (122 rows)",
       "exceljs": "ok (122 rows)",
       "xlsx (SheetJS)": "ok (122 rows)",
       "read-excel-file": "ok (122 rows)",
@@ -68,8 +68,8 @@
       "xlsx-populate": "ok (122 rows)"
     },
     "16-data-validation.xlsx": {
-      "our-excel": "ok (10 rows)",
-      "our-excel/rows": "ok (11 rows)",
+      "excel-forge": "ok (10 rows)",
+      "excel-forge/rows": "ok (11 rows)",
       "exceljs": "ok (10 rows)",
       "xlsx (SheetJS)": "ok (11 rows)",
       "read-excel-file": "ok (11 rows)",
@@ -79,8 +79,8 @@
       "xlsx-populate": "ok (11 rows)"
     },
     "28-protected-sheet.xlsx": {
-      "our-excel": "ok (12 rows)",
-      "our-excel/rows": "ok (14 rows)",
+      "excel-forge": "ok (12 rows)",
+      "excel-forge/rows": "ok (14 rows)",
       "exceljs": "ok (14 rows)",
       "xlsx (SheetJS)": "ok (14 rows)",
       "read-excel-file": "ok (14 rows)",
@@ -90,8 +90,8 @@
       "xlsx-populate": "ok (14 rows)"
     },
     "29-printable-report.xlsx": {
-      "our-excel": "ok (303 rows)",
-      "our-excel/rows": "ok (303 rows)",
+      "excel-forge": "ok (303 rows)",
+      "excel-forge/rows": "ok (303 rows)",
       "exceljs": "ok (303 rows)",
       "xlsx (SheetJS)": "ok (303 rows)",
       "read-excel-file": "ok (303 rows)",
@@ -101,8 +101,8 @@
       "xlsx-populate": "ok (303 rows)"
     },
     "30-named-ranges.xlsx": {
-      "our-excel": "ok (5 rows)",
-      "our-excel/rows": "ok (7 rows)",
+      "excel-forge": "ok (5 rows)",
+      "excel-forge/rows": "ok (7 rows)",
       "exceljs": "ok (5 rows)",
       "xlsx (SheetJS)": "ok (7 rows)",
       "read-excel-file": "ok (7 rows)",
@@ -112,8 +112,8 @@
       "xlsx-populate": "ok (7 rows)"
     },
     "31-10k-rows.xlsx": {
-      "our-excel": "ok (10001 rows)",
-      "our-excel/rows": "ok (10001 rows)",
+      "excel-forge": "ok (10001 rows)",
+      "excel-forge/rows": "ok (10001 rows)",
       "exceljs": "ok (10001 rows)",
       "xlsx (SheetJS)": "ok (10001 rows)",
       "read-excel-file": "ok (10001 rows)",

@@ -1,4 +1,4 @@
-/** `our-excel` — core model only (no I/O). Import `our-excel/writer` / `our-excel/reader` for files. */
+/** `excel-forge` — core model only (no I/O). Import `excel-forge/writer` / `excel-forge/reader` for files. */
 export { createWorkbook, Workbook } from '../core/workbook';
 export type {
   CalcProperties, DefinedName, DefinedNameOptions, DocumentProperties, WorkbookOptions, WorkbookProtection,

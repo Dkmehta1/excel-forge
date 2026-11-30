@@ -1,5 +1,5 @@
 /**
- * Shapes and text boxes (`our-excel/shapes`): any DrawingML preset shape (rectangles, rounded
+ * Shapes and text boxes (`excel-forge/shapes`): any DrawingML preset shape (rectangles, rounded
  * rectangles, ellipses, arrows, callouts, stars…) with fill, outline, rotation and formatted text.
  *
  *   addShape(ws, { type: 'roundRect', anchor: { from: 'B2', to: 'E6' }, text: 'Q3 target met', fill: '#70AD47' });

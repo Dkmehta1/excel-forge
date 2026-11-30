@@ -1,5 +1,5 @@
 /**
- * Named cell styles (`our-excel/styles`): Excel's built-in gallery styles ("Good", "Heading 1",
+ * Named cell styles (`excel-forge/styles`): Excel's built-in gallery styles ("Good", "Heading 1",
  * "Currency", "20% - Accent1"…) and your own named styles, plus checkbox cells.
  *
  *   addBuiltinStyles(wb, 'Good');                    // register a built-in style once

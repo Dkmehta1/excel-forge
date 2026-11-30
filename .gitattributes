@@ -1,0 +1,17 @@
+# Normalize text files to LF in the repository, whatever the OS/editor/core.autocrlf setting.
+* text=auto eol=lf
+
+# Binary files: never touch line endings or diff them as text.
+*.xlsx binary
+*.xlsm binary
+*.xls binary
+*.xlsb binary
+*.ods binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.tgz binary

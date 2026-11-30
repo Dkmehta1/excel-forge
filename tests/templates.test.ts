@@ -1,21 +1,21 @@
 /**
  * Builds every demo template, writes it, and reads it back with all reader features.
  * - `npm test`: huge templates run with 500 rows (fast code-path check).
- * - `npm run templates` (OUR_EXCEL_TEMPLATES=1): full sizes, files saved to examples/templates/.
+ * - `npm run templates` (EXCEL_FORGE_TEMPLATES=1): full sizes, files saved to examples/templates/.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { dateToSerial } from 'our-excel';
-import { readXlsx } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
-import { getTables } from 'our-excel/tables';
-import { getSheetProtection } from 'our-excel/protection';
-import { getPageSetup } from 'our-excel/print';
-import { getDataValidations } from 'our-excel/validation';
+import { dateToSerial } from 'excel-forge';
+import { readXlsx } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
+import { getTables } from 'excel-forge/tables';
+import { getSheetProtection } from 'excel-forge/protection';
+import { getPageSetup } from 'excel-forge/print';
+import { getDataValidations } from 'excel-forge/validation';
 import { ALL_READERS, PENDING_TEMPLATES, TEMPLATES } from '../src/demos/templates/index';
 
-const FULL = process.env['OUR_EXCEL_TEMPLATES'] === '1';
+const FULL = process.env['EXCEL_FORGE_TEMPLATES'] === '1';
 const outDir = fileURLToPath(new URL('../examples/templates/', import.meta.url));
 const report: string[] = [];
 

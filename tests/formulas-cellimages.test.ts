@@ -1,9 +1,9 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { Workbook, fillFormula } from 'our-excel';
-import { readXlsx } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
-import { addCellImage, cellImagesReader, getCellImages } from 'our-excel/cell-images';
+import { Workbook, fillFormula } from 'excel-forge';
+import { readXlsx } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
+import { addCellImage, cellImagesReader, getCellImages } from 'excel-forge/cell-images';
 import { partNames, partText } from './helpers';
 
 // 1×1 red PNG

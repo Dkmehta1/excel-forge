@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { WorkbookValidationError, createWorkbook } from 'our-excel';
-import { readXlsx } from 'our-excel/reader';
-import { writeXlsx } from 'our-excel/writer';
-import { addDataValidation, getDataValidations, validationReader } from 'our-excel/validation';
+import { WorkbookValidationError, createWorkbook } from 'excel-forge';
+import { readXlsx } from 'excel-forge/reader';
+import { writeXlsx } from 'excel-forge/writer';
+import { addDataValidation, getDataValidations, validationReader } from 'excel-forge/validation';
 import { partText } from './helpers';
 
 describe('RT-DV: data validation', () => {
