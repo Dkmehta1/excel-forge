@@ -1,0 +1,92 @@
+[
+    {
+        "pkg":  "exceljs",
+        "version":  "4.4.0",
+        "released":  "2023-10-20",
+        "license":  "MIT",
+        "deps":  9,
+        "depList":  "tmp, uuid, dayjs, jszip, saxes, archiver, fast-csv, unzipper, readable-stream",
+        "types":  true,
+        "module":  "CJS"
+    },
+    {
+        "pkg":  "xlsx",
+        "version":  "0.18.5",
+        "released":  "2022-03-24",
+        "license":  "Apache-2.0",
+        "deps":  7,
+        "depList":  "cfb, ssf, wmf, word, crc-32, adler-32, codepage",
+        "types":  true,
+        "module":  "ESM"
+    },
+    {
+        "pkg":  "xlsx-js-style",
+        "version":  "1.2.0",
+        "released":  "2022-04-05",
+        "license":  "Apache-2.0",
+        "deps":  10,
+        "depList":  "adler-32, cfb, codepage, commander, crc-32, exit-on-epipe, fflate, ssf, wmf, word",
+        "types":  true,
+        "module":  "CJS"
+    },
+    {
+        "pkg":  "write-excel-file",
+        "version":  "4.1.1",
+        "released":  "2026-06-08",
+        "license":  "MIT",
+        "deps":  1,
+        "depList":  "fflate",
+        "types":  true,
+        "module":  "ESM"
+    },
+    {
+        "pkg":  "read-excel-file",
+        "version":  "9.3.20",
+        "released":  "2026-11-20",
+        "license":  "MIT",
+        "deps":  4,
+        "depList":  "saxen, fflate, worker-f, unzipper-esm",
+        "types":  true,
+        "module":  "ESM"
+    },
+    {
+        "pkg":  "excel-bridge",
+        "version":  "2.0.0",
+        "released":  "2026-10-30",
+        "license":  "MIT",
+        "deps":  1,
+        "depList":  "fflate",
+        "types":  true,
+        "module":  "ESM"
+    },
+    {
+        "pkg":  "hucre",
+        "version":  "1.3.0",
+        "released":  "2026-10-26",
+        "license":  "MIT",
+        "deps":  0,
+        "depList":  "",
+        "types":  true,
+        "module":  "ESM"
+    },
+    {
+        "pkg":  "@office-kit/xlsx",
+        "version":  "0.28.0",
+        "released":  "2026-11-21",
+        "license":  "MIT",
+        "deps":  2,
+        "depList":  "saxes, fflate",
+        "types":  true,
+        "module":  "ESM"
+    },
+    {
+        "pkg":  "xlsx-populate",
+        "version":  "1.21.0",
+        "released":  "2020-03-02",
+        "license":  "MIT",
+        "deps":  4,
+        "depList":  "cfb, sax, jszip, lodash",
+        "types":  false,
+        "module":  "CJS"
+    }
+]
